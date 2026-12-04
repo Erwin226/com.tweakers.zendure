@@ -3,6 +3,7 @@ import Homey, { DiscoveryResultMDNSSD } from 'homey';
 class ZendureDevice extends Homey.Device {
 
   private pollInterval?: NodeJS.Timeout;
+  private polling = false;
   private ip?: string;
   private sn?: string;
 
@@ -229,14 +230,20 @@ class ZendureDevice extends Homey.Device {
    */
   private startPolling() {
     if (this.pollInterval) return;
-    this.pollDevice();
-    this.pollInterval = setInterval(async () => {
+    const tick = async () => {
+      // Skip this tick if the previous poll is still running (slow device/network)
+      if (this.polling) return;
+      this.polling = true;
       try {
         await this.pollDevice();
       } catch (error) {
         this.error('Error polling device:', error);
+      } finally {
+        this.polling = false;
       }
-    }, 15000);
+    };
+    void tick();
+    this.pollInterval = setInterval(tick, 15000);
   }
 
   /**
