@@ -492,8 +492,13 @@ class ZendureDevice extends Homey.Device {
       }
       this.setCapabilityValue('meter_power.charged', this.chargeMeter);
       this.setCapabilityValue('meter_power.discharged', this.dischargeMeter);
-      await this.updateBatteryInsights(result, batteryCharge, batteryDischarge, powerPerHour);
-      await this.updateZenki(result);
+      // Optional extras must never make the device unavailable or break the core polling
+      try {
+        await this.updateBatteryInsights(result, batteryCharge, batteryDischarge, powerPerHour);
+        await this.updateZenki(result);
+      } catch (error) {
+        this.error('Error updating battery insights / ZENKI:', error);
+      }
       this.lastPowerMeterValue = powerPerHour;
       this.lastPowerMeter = Date.now();
 
