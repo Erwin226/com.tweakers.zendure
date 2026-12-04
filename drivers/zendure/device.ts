@@ -4,6 +4,7 @@ class ZendureDevice extends Homey.Device {
 
   private pollInterval?: NodeJS.Timeout;
   private polling = false;
+  private dailyCycles = { day: '', kWh: 0 };
   private ip?: string;
   private sn?: string;
 
@@ -98,7 +99,14 @@ class ZendureDevice extends Homey.Device {
       await this.addCapability('grid_reverse');
     }
 
+    for (const capability of ['battery_state', 'daily_cycles', 'measure_temperature.battery']) {
+      if (!this.hasCapability(capability)) {
+        await this.addCapability(capability);
+      }
+    }
+
     // Load persistent meter values from storage
+    this.dailyCycles = this.getStoreValue('dailyCycles') || { day: '', kWh: 0 };
     const configuredIp = this.getSetting('ip_address');
     const storedIp = this.getStoreValue('ip');
     const dataAddress = this.getData().address;
@@ -423,6 +431,7 @@ class ZendureDevice extends Homey.Device {
       }
       this.setCapabilityValue('meter_power.charged', this.chargeMeter);
       this.setCapabilityValue('meter_power.discharged', this.dischargeMeter);
+      await this.updateBatteryInsights(result, batteryCharge, batteryDischarge, powerPerHour);
       this.lastPowerMeterValue = powerPerHour;
       this.lastPowerMeter = Date.now();
 
@@ -435,6 +444,48 @@ class ZendureDevice extends Homey.Device {
       }
       this.setUnavailable();
     }
+  }
+
+  private localDay(timestamp: number): string {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: this.homey.clock.getTimezone(), year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(timestamp);
+  }
+
+  /**
+   * Battery state, cell temperature and cycles of today.
+   * Must run before lastPowerMeter/lastPowerMeterValue are updated for this poll.
+   */
+  private async updateBatteryInsights(result: any, charge: number | undefined, discharge: number | undefined, powerPerHour: number) {
+    const chargePower = Number(charge || 0);
+    const dischargePower = Number(discharge || 0);
+    const state = chargePower > dischargePower ? 'charging' : dischargePower > chargePower ? 'discharging' : 'idle';
+    await this.setCapabilityValue('battery_state', state).catch(this.error.bind(this));
+
+    // Hottest cell/pack temperature, if the device reports pack data
+    const temps = (Array.isArray(result.packData) ? result.packData : [])
+      .map((pack: any) => pack?.maxTemp)
+      .filter((t: unknown): t is number => typeof t === 'number' && Number.isFinite(t) && t > 0);
+    await this.setCapabilityValue('measure_temperature.battery', temps.length ? (Math.max(...temps) - 2731) / 10 : null)
+      .catch(this.error.bind(this));
+
+    // Cycles of today = discharged energy today / capacity (resets at local midnight)
+    const now = Date.now();
+    const day = this.localDay(now);
+    if (this.dailyCycles.day !== day) this.dailyCycles = { day, kWh: 0 };
+    if (this.lastPowerMeter && this.lastPowerMeterValue !== undefined
+      && now > this.lastPowerMeter && now - this.lastPowerMeter < 60000
+      && this.localDay(this.lastPowerMeter) === day) {
+      // powerPerHour > 0 is charging, < 0 is discharging (W); trapezoid over the interval
+      const avgDischarge = (Math.max(0, -powerPerHour) + Math.max(0, -this.lastPowerMeterValue)) / 2;
+      this.dailyCycles.kWh += avgDischarge * (now - this.lastPowerMeter) / 3600000000;
+    }
+    await this.setStoreValue('dailyCycles', this.dailyCycles).catch(this.error.bind(this));
+    const capacity = Number(this.getSetting('battery_capacity_kwh') || 0);
+    await this.setCapabilityValue(
+      'daily_cycles',
+      capacity > 0 ? Math.round(this.dailyCycles.kWh / capacity * 1000) / 1000 : null,
+    ).catch(this.error.bind(this));
   }
 
   private processCurrentValues() {
