@@ -244,10 +244,10 @@
         "fr": "Régler la puissance de charge maximale ZENKI à [[limit]] W"
       },
       "hint": {
-        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower). Range 0-3000 W; the allowed maximum depends on the battery model and is checked when the card runs. Only available on devices that report this property.",
-        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower). Bereik 0-3000 W; het toegestane maximum hangt af van het batterijmodel en wordt gecontroleerd bij uitvoeren. Alleen beschikbaar op apparaten die deze eigenschap melden.",
-        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower). Bereich 0-3000 W; das erlaubte Maximum hängt vom Batteriemodell ab und wird bei der Ausführung geprüft. Nur auf Geräten verfügbar, die diese Eigenschaft melden.",
-        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower). Plage 0-3000 W ; le maximum autorisé dépend du modèle de batterie et est vérifié à l'exécution. Disponible uniquement sur les appareils qui signalent cette propriété."
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (3000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 3000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 3000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (3000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
       },
       "args": [
         {
@@ -280,10 +280,10 @@
         "fr": "Régler la puissance de décharge maximale ZENKI à [[limit]] W"
       },
       "hint": {
-        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower). Range 0-3000 W; the allowed maximum depends on the battery model and is checked when the card runs. Only available on devices that report this property.",
-        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower). Bereik 0-3000 W; het toegestane maximum hangt af van het batterijmodel en wordt gecontroleerd bij uitvoeren. Alleen beschikbaar op apparaten die deze eigenschap melden.",
-        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower). Bereich 0-3000 W; das erlaubte Maximum hängt vom Batteriemodell ab und wird bei der Ausführung geprüft. Nur auf Geräten verfügbar, die diese Eigenschaft melden.",
-        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower). Plage 0-3000 W ; le maximum autorisé dépend du modèle de batterie et est vérifié à l'exécution. Disponible uniquement sur les appareils qui signalent cette propriété."
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (3000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 3000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 3000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (3000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
       },
       "args": [
         {

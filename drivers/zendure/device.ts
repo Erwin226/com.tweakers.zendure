@@ -47,7 +47,10 @@ class ZendureDevice extends Homey.Device {
   private zenkiMonitor: Partial<Record<ZenkiProperty, boolean>> = {};
   private zenkiLastCorrection: Partial<Record<ZenkiProperty, number>> = {};
   private zenkiListeners = new Set<ZenkiProperty>();
-  // All ZENKI writes go through this chain so they never overlap
+  // Bumped whenever a Flow/toggle changes a limit or monitoring, so queued corrections can detect they are outdated
+  private zenkiRevision: Partial<Record<ZenkiProperty, number>> = {};
+  private zenkiEnsured: Partial<Record<ZenkiProperty, 'read' | 'write'>> = {};
+  // Every property write to the device (power control, ZENKI, watchdog, pass mode, smartMode, ...) goes through this chain
   private writeQueue: Promise<void> = Promise.resolve();
   private ip?: string;
   private sn?: string;
@@ -318,7 +321,14 @@ class ZendureDevice extends Homey.Device {
   /**
    * Set the power output of the device
    */
-  private async sendRequest(properties: any, retry: number = 0): Promise<any> {    
+  private sendRequest(properties: any): Promise<any> {
+    return this.enqueueWrite(() => this.sendRequestNow(properties));
+  }
+
+  /**
+   * Performs the actual write including the existing single retry. Only call through the write queue.
+   */
+  private async sendRequestNow(properties: any, retry: number = 0): Promise<any> {
     if (!this.ip) {
       throw new Error('Device IP address not available');
     }
@@ -337,7 +347,7 @@ class ZendureDevice extends Homey.Device {
 
       if (!response.ok) {
         if (retry < 1) {
-          return await this.sendRequest(properties, retry + 1);
+          return await this.sendRequestNow(properties, retry + 1);
         }
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -348,7 +358,7 @@ class ZendureDevice extends Homey.Device {
     } catch (error) {
       this.error(`Error sending request: ${error}`);
       if (retry < 1) {
-        return await this.sendRequest(properties, retry + 1);
+        return await this.sendRequestNow(properties, retry + 1);
       }
     }
   }
@@ -502,13 +512,22 @@ class ZendureDevice extends Homey.Device {
    * Power limits for this device. Unknown models keep the community default.
    */
   private getLimits(): PowerLimits {
-    return resolveLimits(this.product, this.getData()?.id).limits;
+    return resolveLimits(this.product).limits;
+  }
+
+  /**
+   * ZENKI limits are only writable when the device exposes the property AND the model's
+   * supported range is known. Returns the maximum, or undefined when not writable.
+   */
+  private getZenkiMax(property: ZenkiProperty): number | undefined {
+    return this.zenkiSupported[property] ? this.getLimits()[property] : undefined;
   }
 
   private async loadZenki() {
     for (const property of ZENKI_PROPERTIES) {
       const saved = this.getStoreValue(`zenki_target_${property}`);
-      if (Number.isInteger(saved) && saved >= 0 && saved <= this.getLimits()[property]) {
+      const max = this.getLimits()[property];
+      if (max !== undefined && Number.isInteger(saved) && saved >= 0 && saved <= max) {
         this.zenkiTargets[property] = saved;
       }
       this.zenkiMonitor[property] = this.getStoreValue(`zenki_monitor_${property}`) === true;
@@ -519,31 +538,38 @@ class ZendureDevice extends Homey.Device {
     }
   }
 
+  /**
+   * Add the ZENKI capabilities. The actual limit is read-only and shown whenever the device
+   * reports the property. The requested limit and the watchdog toggle are only added when
+   * the model's supported range is known, i.e. when writing is enabled.
+   */
   private async ensureZenkiCapabilities(property: ZenkiProperty) {
     const meta = ZENKI_META[property];
-    const ids = {
-      target: `measure_power.zenki_target_${meta.suffix}`,
-      actual: `measure_power.zenki_actual_${meta.suffix}`,
-    };
-    for (const kind of ['target', 'actual'] as const) {
-      if (!this.hasCapability(ids[kind])) {
-        await this.addCapability(ids[kind]);
-      }
-      await this.setCapabilityOptions(ids[kind], { title: meta[kind] }).catch(this.error.bind(this));
-    }
-    await this.setCapabilityValue(ids.target, this.zenkiTargets[property] ?? null).catch(this.error.bind(this));
+    const writable = this.getZenkiMax(property) !== undefined;
+    const level = writable ? 'write' : 'read';
+    if (this.zenkiEnsured[property] === level || (this.zenkiEnsured[property] === 'write' && !writable)) return;
 
-    const monitorId = `zenki_monitor_${meta.suffix}`;
-    if (!this.hasCapability(monitorId)) {
-      await this.addCapability(monitorId);
+    const actualId = `measure_power.zenki_actual_${meta.suffix}`;
+    if (!this.hasCapability(actualId)) await this.addCapability(actualId);
+    await this.setCapabilityOptions(actualId, { title: meta.actual }).catch(this.error.bind(this));
+
+    if (writable) {
+      const targetId = `measure_power.zenki_target_${meta.suffix}`;
+      if (!this.hasCapability(targetId)) await this.addCapability(targetId);
+      await this.setCapabilityOptions(targetId, { title: meta.target }).catch(this.error.bind(this));
+      await this.setCapabilityValue(targetId, this.zenkiTargets[property] ?? null).catch(this.error.bind(this));
+
+      const monitorId = `zenki_monitor_${meta.suffix}`;
+      if (!this.hasCapability(monitorId)) await this.addCapability(monitorId);
+      await this.setCapabilityValue(monitorId, this.zenkiMonitor[property] === true).catch(this.error.bind(this));
+      if (!this.zenkiListeners.has(property)) {
+        this.zenkiListeners.add(property);
+        this.registerCapabilityListener(monitorId, async (value: boolean) => {
+          await this.setZenkiMonitoring(property, value);
+        });
+      }
     }
-    await this.setCapabilityValue(monitorId, this.zenkiMonitor[property] === true).catch(this.error.bind(this));
-    if (!this.zenkiListeners.has(property)) {
-      this.zenkiListeners.add(property);
-      this.registerCapabilityListener(monitorId, async (value: boolean) => {
-        await this.setZenkiMonitoring(property, value);
-      });
-    }
+    this.zenkiEnsured[property] = level;
   }
 
   /**
@@ -553,8 +579,14 @@ class ZendureDevice extends Homey.Device {
     if (typeof result.product === 'string' && result.product && result.product !== this.product) {
       this.product = result.product;
       await this.setStoreValue('product', result.product).catch(this.error.bind(this));
-      const { model } = resolveLimits(this.product, this.getData()?.id);
-      this.log(`Product "${this.product}" (known model: ${model ?? 'none, using default limits'})`);
+      const { model } = resolveLimits(this.product);
+      this.log(model
+        ? `Product "${this.product}" is ${model}`
+        : `Product "${this.product}" is not in the model table: community power limits apply and ZENKI limits are read-only`);
+      // Limits may have changed now that the model is known
+      for (const property of ZENKI_PROPERTIES) {
+        if (this.zenkiSupported[property]) await this.ensureZenkiCapabilities(property);
+      }
     }
 
     const properties = result.properties ?? {};
@@ -564,8 +596,8 @@ class ZendureDevice extends Homey.Device {
       if (!this.zenkiSupported[property]) {
         this.zenkiSupported[property] = true;
         await this.setStoreValue(`zenki_supported_${property}`, true).catch(this.error.bind(this));
-        await this.ensureZenkiCapabilities(property);
       }
+      await this.ensureZenkiCapabilities(property);
       await this.setCapabilityValue(`measure_power.zenki_actual_${ZENKI_META[property].suffix}`, actual)
         .catch(this.error.bind(this));
       await this.enforceZenkiLimit(property, actual);
@@ -580,16 +612,19 @@ class ZendureDevice extends Homey.Device {
    */
   private async enforceZenkiLimit(property: ZenkiProperty, actual: number) {
     const target = this.zenkiTargets[property];
-    if (!this.zenkiMonitor[property] || target === undefined || actual <= target) return;
+    if (this.getZenkiMax(property) === undefined || !this.zenkiMonitor[property] || target === undefined || actual <= target) return;
 
     const now = Date.now();
     if (now - (this.zenkiLastCorrection[property] ?? 0) < ZENKI_MIN_CORRECTION_INTERVAL_MS) return;
     this.zenkiLastCorrection[property] = now;
+    const revision = this.zenkiRevision[property] ?? 0;
 
     try {
       await this.enqueueWrite(async () => {
-        // Re-check with current state: a Flow may have changed the target or disabled monitoring
+        // Re-check the latest state right before writing: skip if the requested limit or the
+        // monitoring state changed while this correction was waiting in the queue.
         const current = this.zenkiTargets[property];
+        if ((this.zenkiRevision[property] ?? 0) !== revision) return;
         if (!this.zenkiMonitor[property] || current === undefined || actual <= current) return;
         this.log(`ZENKI watchdog: ${property} is ${actual} W, requested maximum ${current} W; correcting`);
         await this.writeProperties({ [property]: current });
@@ -605,9 +640,10 @@ class ZendureDevice extends Homey.Device {
    */
   async setZenkiMonitoring(property: ZenkiProperty, enabled: boolean) {
     if (enabled) {
-      if (!this.zenkiSupported[property]) throw new Error('This device does not support this ZENKI limit');
+      this.assertZenkiWritable(property);
       if (this.zenkiTargets[property] === undefined) throw new Error('Set the ZENKI limit first');
     }
+    this.zenkiRevision[property] = (this.zenkiRevision[property] ?? 0) + 1;
     this.zenkiMonitor[property] = enabled;
     this.zenkiLastCorrection[property] = undefined;
     await this.setStoreValue(`zenki_monitor_${property}`, enabled);
@@ -616,8 +652,18 @@ class ZendureDevice extends Homey.Device {
     }
   }
 
+  private assertZenkiWritable(property: ZenkiProperty): number {
+    if (!this.zenkiSupported[property]) throw new Error('This device does not report this ZENKI limit');
+    const max = this.getLimits()[property];
+    if (max === undefined) {
+      throw new Error('ZENKI limits are not enabled for this device model: its supported range has not been established');
+    }
+    return max;
+  }
+
   /**
-   * Serialise writes to the device so ZENKI writes never overlap.
+   * Serialise all property writes to the device. A failed task never blocks later tasks:
+   * the caller still receives the error, the chain itself continues.
    */
   private enqueueWrite<T>(task: () => Promise<T>): Promise<T> {
     const next = this.writeQueue.then(task);
@@ -654,9 +700,10 @@ class ZendureDevice extends Homey.Device {
   async setZenkiLimit(property: ZenkiProperty, rawLimit: number) {
     if (!Number.isFinite(rawLimit)) throw new Error('Invalid limit');
     const limit = Math.round(rawLimit);
-    const max = this.getLimits()[property];
+    const max = this.assertZenkiWritable(property);
     if (limit < 0 || limit > max) throw new Error(`Limit must be between 0 and ${max} W for this device`);
-    if (!this.zenkiSupported[property]) throw new Error('This device does not support this ZENKI limit');
+    // Invalidate any queued watchdog correction that was based on the previous limit
+    this.zenkiRevision[property] = (this.zenkiRevision[property] ?? 0) + 1;
 
     await this.enqueueWrite(async () => {
       await this.writeProperties({ [property]: limit });
