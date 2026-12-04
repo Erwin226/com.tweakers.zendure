@@ -1,6 +1,8 @@
 import Homey, { DiscoveryResultMDNSSD } from 'homey';
 import { PowerLimits, ZenkiProperty, resolveLimits } from './limits';
 
+const ZENKI_MIN_CORRECTION_INTERVAL_MS = 10000;
+
 const ZENKI_PROPERTIES: ZenkiProperty[] = ['chargeMaxLimit', 'inverseMaxPower'];
 
 const ZENKI_META: Record<ZenkiProperty, {
@@ -41,6 +43,10 @@ class ZendureDevice extends Homey.Device {
   // Requested ZENKI limits (persisted) and which ZENKI properties the device exposes
   private zenkiTargets: Partial<Record<ZenkiProperty, number>> = {};
   private zenkiSupported: Partial<Record<ZenkiProperty, boolean>> = {};
+  // Optional watchdog (disabled by default, persisted) and time of the last correction attempt
+  private zenkiMonitor: Partial<Record<ZenkiProperty, boolean>> = {};
+  private zenkiLastCorrection: Partial<Record<ZenkiProperty, number>> = {};
+  private zenkiListeners = new Set<ZenkiProperty>();
   // All ZENKI writes go through this chain so they never overlap
   private writeQueue: Promise<void> = Promise.resolve();
   private ip?: string;
@@ -505,6 +511,7 @@ class ZendureDevice extends Homey.Device {
       if (Number.isInteger(saved) && saved >= 0 && saved <= this.getLimits()[property]) {
         this.zenkiTargets[property] = saved;
       }
+      this.zenkiMonitor[property] = this.getStoreValue(`zenki_monitor_${property}`) === true;
       if (this.getStoreValue(`zenki_supported_${property}`) === true) {
         this.zenkiSupported[property] = true;
         await this.ensureZenkiCapabilities(property);
@@ -525,6 +532,18 @@ class ZendureDevice extends Homey.Device {
       await this.setCapabilityOptions(ids[kind], { title: meta[kind] }).catch(this.error.bind(this));
     }
     await this.setCapabilityValue(ids.target, this.zenkiTargets[property] ?? null).catch(this.error.bind(this));
+
+    const monitorId = `zenki_monitor_${meta.suffix}`;
+    if (!this.hasCapability(monitorId)) {
+      await this.addCapability(monitorId);
+    }
+    await this.setCapabilityValue(monitorId, this.zenkiMonitor[property] === true).catch(this.error.bind(this));
+    if (!this.zenkiListeners.has(property)) {
+      this.zenkiListeners.add(property);
+      this.registerCapabilityListener(monitorId, async (value: boolean) => {
+        await this.setZenkiMonitoring(property, value);
+      });
+    }
   }
 
   /**
@@ -549,6 +568,51 @@ class ZendureDevice extends Homey.Device {
       }
       await this.setCapabilityValue(`measure_power.zenki_actual_${ZENKI_META[property].suffix}`, actual)
         .catch(this.error.bind(this));
+      await this.enforceZenkiLimit(property, actual);
+    }
+  }
+
+  /**
+   * Watchdog: if monitoring is enabled and the device reports a limit above the requested
+   * maximum, write the requested maximum back. Never raises a limit: a lower reported value
+   * (e.g. intentionally reduced by ZENKI) is left alone. Corrections are at least 10 s apart
+   * and a failed request never throws into the poll loop.
+   */
+  private async enforceZenkiLimit(property: ZenkiProperty, actual: number) {
+    const target = this.zenkiTargets[property];
+    if (!this.zenkiMonitor[property] || target === undefined || actual <= target) return;
+
+    const now = Date.now();
+    if (now - (this.zenkiLastCorrection[property] ?? 0) < ZENKI_MIN_CORRECTION_INTERVAL_MS) return;
+    this.zenkiLastCorrection[property] = now;
+
+    try {
+      await this.enqueueWrite(async () => {
+        // Re-check with current state: a Flow may have changed the target or disabled monitoring
+        const current = this.zenkiTargets[property];
+        if (!this.zenkiMonitor[property] || current === undefined || actual <= current) return;
+        this.log(`ZENKI watchdog: ${property} is ${actual} W, requested maximum ${current} W; correcting`);
+        await this.writeProperties({ [property]: current });
+      });
+    } catch (error) {
+      this.error(`ZENKI watchdog: failed to correct ${property}:`, error);
+    }
+  }
+
+  /**
+   * Flow action / toggle: enable or disable the watchdog for one ZENKI limit.
+   * Disabling only stops corrections; it never changes the limit on the device.
+   */
+  async setZenkiMonitoring(property: ZenkiProperty, enabled: boolean) {
+    if (enabled) {
+      if (!this.zenkiSupported[property]) throw new Error('This device does not support this ZENKI limit');
+      if (this.zenkiTargets[property] === undefined) throw new Error('Set the ZENKI limit first');
+    }
+    this.zenkiMonitor[property] = enabled;
+    this.zenkiLastCorrection[property] = undefined;
+    await this.setStoreValue(`zenki_monitor_${property}`, enabled);
+    if (this.hasCapability(`zenki_monitor_${ZENKI_META[property].suffix}`)) {
+      await this.setCapabilityValue(`zenki_monitor_${ZENKI_META[property].suffix}`, enabled).catch(this.error.bind(this));
     }
   }
 

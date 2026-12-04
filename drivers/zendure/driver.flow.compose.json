@@ -300,6 +300,100 @@
           "step": 1
         }
       ]
+    },
+    {
+      "id": "monitor-zenki-charge",
+      "title": {
+        "en": "Monitor ZENKI charge limit",
+        "nl": "ZENKI laadlimiet bewaken",
+        "de": "ZENKI-Ladegrenze überwachen",
+        "fr": "Surveiller la limite de charge ZENKI"
+      },
+      "titleFormatted": {
+        "en": "Set ZENKI charge limit monitoring [[mode]]",
+        "nl": "ZENKI laadlimiet bewaking [[mode]]",
+        "de": "ZENKI-Ladegrenzen-Überwachung [[mode]]",
+        "fr": "Surveillance de la limite de charge ZENKI [[mode]]"
+      },
+      "hint": {
+        "en": "When on, the app writes the requested maximum back if the device reports a higher limit (e.g. overwritten by another controller). It never raises a limit that was lowered. Corrections are at least 10 seconds apart. Off by default; set the ZENKI limit first.",
+        "nl": "Indien aan schrijft de app het gevraagde maximum terug als het apparaat een hogere limiet meldt (bijv. overschreven door een andere regelaar). Een verlaagde limiet wordt nooit verhoogd. Correcties zijn minstens 10 seconden uit elkaar. Standaard uit; stel eerst de ZENKI-limiet in.",
+        "de": "Wenn aktiviert, schreibt die App das angeforderte Maximum zurück, falls das Gerät eine höhere Grenze meldet (z. B. von einem anderen Regler überschrieben). Eine gesenkte Grenze wird nie erhöht. Korrekturen erfolgen mindestens 10 Sekunden auseinander. Standardmäßig aus; zuerst die ZENKI-Grenze einstellen.",
+        "fr": "Si activé, l'app réécrit le maximum demandé lorsque l'appareil signale une limite plus élevée (par ex. écrasée par un autre contrôleur). Une limite abaissée n'est jamais relevée. Les corrections sont espacées d'au moins 10 secondes. Désactivé par défaut ; définissez d'abord la limite ZENKI."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "Activé"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Désactivé"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitor-zenki-discharge",
+      "title": {
+        "en": "Monitor ZENKI discharge limit",
+        "nl": "ZENKI ontlaadlimiet bewaken",
+        "de": "ZENKI-Entladegrenze überwachen",
+        "fr": "Surveiller la limite de décharge ZENKI"
+      },
+      "titleFormatted": {
+        "en": "Set ZENKI discharge limit monitoring [[mode]]",
+        "nl": "ZENKI ontlaadlimiet bewaking [[mode]]",
+        "de": "ZENKI-Entladegrenzen-Überwachung [[mode]]",
+        "fr": "Surveillance de la limite de décharge ZENKI [[mode]]"
+      },
+      "hint": {
+        "en": "When on, the app writes the requested maximum back if the device reports a higher limit (e.g. overwritten by another controller). It never raises a limit that was lowered. Corrections are at least 10 seconds apart. Off by default; set the ZENKI limit first.",
+        "nl": "Indien aan schrijft de app het gevraagde maximum terug als het apparaat een hogere limiet meldt (bijv. overschreven door een andere regelaar). Een verlaagde limiet wordt nooit verhoogd. Correcties zijn minstens 10 seconden uit elkaar. Standaard uit; stel eerst de ZENKI-limiet in.",
+        "de": "Wenn aktiviert, schreibt die App das angeforderte Maximum zurück, falls das Gerät eine höhere Grenze meldet (z. B. von einem anderen Regler überschrieben). Eine gesenkte Grenze wird nie erhöht. Korrekturen erfolgen mindestens 10 Sekunden auseinander. Standardmäßig aus; zuerst die ZENKI-Grenze einstellen.",
+        "fr": "Si activé, l'app réécrit le maximum demandé lorsque l'appareil signale une limite plus élevée (par ex. écrasée par un autre contrôleur). Une limite abaissée n'est jamais relevée. Les corrections sont espacées d'au moins 10 secondes. Désactivé par défaut ; définissez d'abord la limite ZENKI."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "Activé"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Désactivé"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
