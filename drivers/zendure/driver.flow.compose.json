@@ -30,8 +30,8 @@
             "de": "800",
             "fr": "800"
           },
-          "min": -2400,
-          "max": 2400,
+          "min": -3000,
+          "max": 3000,
           "step": 1
         }
       ]
@@ -76,7 +76,7 @@
             "fr": "0"
           },
           "min": 0,
-          "max": 2400,
+          "max": 3000,
           "step": 1
         }
       ]
@@ -142,9 +142,33 @@
           "type": "dropdown",
           "name": "mode",
           "values": [
-            { "id": "0", "label": { "en": "Auto", "nl": "Auto", "de": "Auto", "fr": "Auto" } },
-            { "id": "1", "label": { "en": "Off", "nl": "Uit", "de": "Aus", "fr": "Off" } },
-            { "id": "2", "label": { "en": "On", "nl": "Aan", "de": "Ein", "fr": "On" } }
+            {
+              "id": "0",
+              "label": {
+                "en": "Auto",
+                "nl": "Auto",
+                "de": "Auto",
+                "fr": "Auto"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "Off",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Off"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "On"
+              }
+            }
           ]
         }
       ]
@@ -174,10 +198,106 @@
           "type": "dropdown",
           "name": "mode",
           "values": [
-            { "id": "0", "label": { "en": "Disabled", "nl": "Uitgeschakeld", "de": "Deaktiviert", "fr": "Désactivé" } },
-            { "id": "1", "label": { "en": "Allow", "nl": "Toestaan", "de": "Erlaubt", "fr": "Autorisé" } },
-            { "id": "2", "label": { "en": "Forbidden", "nl": "Verboden", "de": "Verboten", "fr": "Interdit" } }
+            {
+              "id": "0",
+              "label": {
+                "en": "Disabled",
+                "nl": "Uitgeschakeld",
+                "de": "Deaktiviert",
+                "fr": "Désactivé"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "Allow",
+                "nl": "Toestaan",
+                "de": "Erlaubt",
+                "fr": "Autorisé"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Forbidden",
+                "nl": "Verboden",
+                "de": "Verboten",
+                "fr": "Interdit"
+              }
+            }
           ]
+        }
+      ]
+    },
+    {
+      "id": "set-zenki-charge",
+      "title": {
+        "en": "ZENKI maximum charge power",
+        "nl": "ZENKI maximaal laadvermogen",
+        "de": "ZENKI maximale Ladeleistung",
+        "fr": "Puissance de charge maximale ZENKI"
+      },
+      "titleFormatted": {
+        "en": "Set ZENKI maximum charge power to [[limit]] W",
+        "nl": "ZENKI maximaal laadvermogen instellen op [[limit]] W",
+        "de": "ZENKI maximale Ladeleistung auf [[limit]] W einstellen",
+        "fr": "Régler la puissance de charge maximale ZENKI à [[limit]] W"
+      },
+      "hint": {
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower). Range 0-3000 W; the allowed maximum depends on the battery model and is checked when the card runs. Only available on devices that report this property.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower). Bereik 0-3000 W; het toegestane maximum hangt af van het batterijmodel en wordt gecontroleerd bij uitvoeren. Alleen beschikbaar op apparaten die deze eigenschap melden.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower). Bereich 0-3000 W; das erlaubte Maximum hängt vom Batteriemodell ab und wird bei der Ausführung geprüft. Nur auf Geräten verfügbar, die diese Eigenschaft melden.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower). Plage 0-3000 W ; le maximum autorisé dépend du modèle de batterie et est vérifié à l'exécution. Disponible uniquement sur les appareils qui signalent cette propriété."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "1500",
+            "nl": "1500",
+            "de": "1500",
+            "fr": "1500"
+          },
+          "min": 0,
+          "max": 3000,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set-zenki-discharge",
+      "title": {
+        "en": "ZENKI maximum discharge power",
+        "nl": "ZENKI maximaal ontlaadvermogen",
+        "de": "ZENKI maximale Entladeleistung",
+        "fr": "Puissance de décharge maximale ZENKI"
+      },
+      "titleFormatted": {
+        "en": "Set ZENKI maximum discharge power to [[limit]] W",
+        "nl": "ZENKI maximaal ontlaadvermogen instellen op [[limit]] W",
+        "de": "ZENKI maximale Entladeleistung auf [[limit]] W einstellen",
+        "fr": "Régler la puissance de décharge maximale ZENKI à [[limit]] W"
+      },
+      "hint": {
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower). Range 0-3000 W; the allowed maximum depends on the battery model and is checked when the card runs. Only available on devices that report this property.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower). Bereik 0-3000 W; het toegestane maximum hangt af van het batterijmodel en wordt gecontroleerd bij uitvoeren. Alleen beschikbaar op apparaten die deze eigenschap melden.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower). Bereich 0-3000 W; das erlaubte Maximum hängt vom Batteriemodell ab und wird bei der Ausführung geprüft. Nur auf Geräten verfügbar, die diese Eigenschaft melden.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower). Plage 0-3000 W ; le maximum autorisé dépend du modèle de batterie et est vérifié à l'exécution. Disponible uniquement sur les appareils qui signalent cette propriété."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "1500",
+            "nl": "1500",
+            "de": "1500",
+            "fr": "1500"
+          },
+          "min": 0,
+          "max": 3000,
+          "step": 1
         }
       ]
     }

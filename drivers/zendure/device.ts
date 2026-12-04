@@ -1,10 +1,48 @@
 import Homey, { DiscoveryResultMDNSSD } from 'homey';
+import { PowerLimits, ZenkiProperty, resolveLimits } from './limits';
+
+const ZENKI_PROPERTIES: ZenkiProperty[] = ['chargeMaxLimit', 'inverseMaxPower'];
+
+const ZENKI_META: Record<ZenkiProperty, {
+  suffix: 'charge' | 'discharge';
+  target: { en: string; nl: string; de: string; fr: string };
+  actual: { en: string; nl: string; de: string; fr: string };
+}> = {
+  chargeMaxLimit: {
+    suffix: 'charge',
+    target: {
+      en: 'ZENKI requested charge limit', nl: 'ZENKI gevraagde laadlimiet',
+      de: 'ZENKI angeforderte Ladegrenze', fr: 'Limite de charge ZENKI demandée',
+    },
+    actual: {
+      en: 'ZENKI actual charge limit', nl: 'ZENKI actuele laadlimiet',
+      de: 'ZENKI aktuelle Ladegrenze', fr: 'Limite de charge ZENKI actuelle',
+    },
+  },
+  inverseMaxPower: {
+    suffix: 'discharge',
+    target: {
+      en: 'ZENKI requested discharge limit', nl: 'ZENKI gevraagde ontlaadlimiet',
+      de: 'ZENKI angeforderte Entladegrenze', fr: 'Limite de décharge ZENKI demandée',
+    },
+    actual: {
+      en: 'ZENKI actual discharge limit', nl: 'ZENKI actuele ontlaadlimiet',
+      de: 'ZENKI aktuelle Entladegrenze', fr: 'Limite de décharge ZENKI actuelle',
+    },
+  },
+};
 
 class ZendureDevice extends Homey.Device {
 
   private pollInterval?: NodeJS.Timeout;
   private polling = false;
   private dailyCycles = { day: '', kWh: 0 };
+  private product?: string;
+  // Requested ZENKI limits (persisted) and which ZENKI properties the device exposes
+  private zenkiTargets: Partial<Record<ZenkiProperty, number>> = {};
+  private zenkiSupported: Partial<Record<ZenkiProperty, boolean>> = {};
+  // All ZENKI writes go through this chain so they never overlap
+  private writeQueue: Promise<void> = Promise.resolve();
   private ip?: string;
   private sn?: string;
 
@@ -122,6 +160,8 @@ class ZendureDevice extends Homey.Device {
       await this.setSettings({ ip_address: this.ip });
     }
     this.sn = this.getStoreValue('sn');
+    this.product = this.getStoreValue('product') || undefined;
+    await this.loadZenki();
     this.chargeMeter = this.getStoreValue('chargeMeter') || 0;
     this.dischargeMeter = this.getStoreValue('dischargeMeter') || 0;
     this.log(`Loaded persistent meters - charge: ${this.chargeMeter} kWh, discharge: ${this.dischargeMeter} kWh`);
@@ -150,6 +190,11 @@ class ZendureDevice extends Homey.Device {
       throw new Error('Invalid power value');
     }
 
+    const maxPower = this.getLimits().power;
+    if (Math.abs(power) > maxPower) {
+      throw new Error(`Power must be between -${maxPower} and ${maxPower} W for this device`);
+    }
+
     this.log(`Setting power to: ${power}W`);
 
     try {
@@ -173,7 +218,7 @@ class ZendureDevice extends Homey.Device {
       throw new Error('Invalid output limit');
     }
 
-    const limit = Math.max(0, Math.min(2400, Math.round(rawLimit)));
+    const limit = Math.max(0, Math.min(this.getLimits().power, Math.round(rawLimit)));
     this.log(`Setting output limit to: ${limit}W (raw=${rawLimit})`);
 
     try {
@@ -432,6 +477,7 @@ class ZendureDevice extends Homey.Device {
       this.setCapabilityValue('meter_power.charged', this.chargeMeter);
       this.setCapabilityValue('meter_power.discharged', this.dischargeMeter);
       await this.updateBatteryInsights(result, batteryCharge, batteryDischarge, powerPerHour);
+      await this.updateZenki(result);
       this.lastPowerMeterValue = powerPerHour;
       this.lastPowerMeter = Date.now();
 
@@ -444,6 +490,118 @@ class ZendureDevice extends Homey.Device {
       }
       this.setUnavailable();
     }
+  }
+
+  /**
+   * Power limits for this device. Unknown models keep the community default.
+   */
+  private getLimits(): PowerLimits {
+    return resolveLimits(this.product, this.getData()?.id).limits;
+  }
+
+  private async loadZenki() {
+    for (const property of ZENKI_PROPERTIES) {
+      const saved = this.getStoreValue(`zenki_target_${property}`);
+      if (Number.isInteger(saved) && saved >= 0 && saved <= this.getLimits()[property]) {
+        this.zenkiTargets[property] = saved;
+      }
+      if (this.getStoreValue(`zenki_supported_${property}`) === true) {
+        this.zenkiSupported[property] = true;
+        await this.ensureZenkiCapabilities(property);
+      }
+    }
+  }
+
+  private async ensureZenkiCapabilities(property: ZenkiProperty) {
+    const meta = ZENKI_META[property];
+    const ids = {
+      target: `measure_power.zenki_target_${meta.suffix}`,
+      actual: `measure_power.zenki_actual_${meta.suffix}`,
+    };
+    for (const kind of ['target', 'actual'] as const) {
+      if (!this.hasCapability(ids[kind])) {
+        await this.addCapability(ids[kind]);
+      }
+      await this.setCapabilityOptions(ids[kind], { title: meta[kind] }).catch(this.error.bind(this));
+    }
+    await this.setCapabilityValue(ids.target, this.zenkiTargets[property] ?? null).catch(this.error.bind(this));
+  }
+
+  /**
+   * Detect product name and ZENKI support from the report, and publish the actual limits.
+   */
+  private async updateZenki(result: any) {
+    if (typeof result.product === 'string' && result.product && result.product !== this.product) {
+      this.product = result.product;
+      await this.setStoreValue('product', result.product).catch(this.error.bind(this));
+      const { model } = resolveLimits(this.product, this.getData()?.id);
+      this.log(`Product "${this.product}" (known model: ${model ?? 'none, using default limits'})`);
+    }
+
+    const properties = result.properties ?? {};
+    for (const property of ZENKI_PROPERTIES) {
+      const actual = properties[property];
+      if (typeof actual !== 'number' || !Number.isFinite(actual)) continue;
+      if (!this.zenkiSupported[property]) {
+        this.zenkiSupported[property] = true;
+        await this.setStoreValue(`zenki_supported_${property}`, true).catch(this.error.bind(this));
+        await this.ensureZenkiCapabilities(property);
+      }
+      await this.setCapabilityValue(`measure_power.zenki_actual_${ZENKI_META[property].suffix}`, actual)
+        .catch(this.error.bind(this));
+    }
+  }
+
+  /**
+   * Serialise writes to the device so ZENKI writes never overlap.
+   */
+  private enqueueWrite<T>(task: () => Promise<T>): Promise<T> {
+    const next = this.writeQueue.then(task);
+    this.writeQueue = next.then(() => undefined, () => undefined);
+    return next;
+  }
+
+  /**
+   * Write properties and require an explicit acknowledgement. Throws on any failure.
+   */
+  private async writeProperties(properties: Record<string, number>): Promise<void> {
+    if (!this.ip || !this.sn) throw new Error('Device not available');
+    const fetch = (await import('node-fetch')).default;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(`http://${this.ip}/properties/write`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sn: this.sn, properties }),
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json() as any;
+      if (result?.success !== true) throw new Error('Device did not acknowledge the write');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /**
+   * Flow action: set the requested ZENKI maximum charge / discharge power (0 .. model limit).
+   */
+  async setZenkiLimit(property: ZenkiProperty, rawLimit: number) {
+    if (!Number.isFinite(rawLimit)) throw new Error('Invalid limit');
+    const limit = Math.round(rawLimit);
+    const max = this.getLimits()[property];
+    if (limit < 0 || limit > max) throw new Error(`Limit must be between 0 and ${max} W for this device`);
+    if (!this.zenkiSupported[property]) throw new Error('This device does not support this ZENKI limit');
+
+    await this.enqueueWrite(async () => {
+      await this.writeProperties({ [property]: limit });
+      this.zenkiTargets[property] = limit;
+      await this.setStoreValue(`zenki_target_${property}`, limit);
+      await this.setCapabilityValue(`measure_power.zenki_target_${ZENKI_META[property].suffix}`, limit)
+        .catch(this.error.bind(this));
+    });
+    this.log(`ZENKI ${property} set to ${limit} W`);
   }
 
   private localDay(timestamp: number): string {
