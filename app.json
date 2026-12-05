@@ -14,10 +14,10 @@
     "fr": "Zendure Local"
   },
   "description": {
-    "en": "Your batteries, your rules",
-    "nl": "Jouw batterijen, jouw regels",
-    "de": "Ihre Batterien, Ihre Regeln",
-    "fr": "Vos batteries, vos règles"
+    "en": "Your battery, your rules",
+    "nl": "Jouw batterij, jouw regels",
+    "de": "Ihre Batterie, Ihre Regeln",
+    "fr": "Votre batterie, vos règles"
   },
   "category": [
     "energy"
@@ -176,7 +176,7 @@
           "title": {
             "en": "Total charged",
             "nl": "Totaal opgeladen",
-            "de": "Insgesamt geladen",
+            "de": "Gesamt geladen",
             "fr": "Total chargé"
           }
         },
@@ -184,7 +184,7 @@
           "title": {
             "en": "Total discharged",
             "nl": "Totaal ontladen",
-            "de": "Insgesamt entladen",
+            "de": "Gesamt entladen",
             "fr": "Total déchargé"
           }
         }
@@ -261,14 +261,14 @@
               "label": {
                 "en": "Minimum SoC Correction",
                 "nl": "Minimum SoC-correctie",
-                "de": "Korrektur für minimalen Ladezustand (SoC)",
+                "de": "Minimum SoC-Korrektur",
                 "fr": "Correction du SoC minimum"
               },
               "hint": {
                 "en": "Enable correction for minimum state of charge (SoC). When enabled, the device will adjust battery percentage to exclude the minimum state of charge. Helps with efficiency calculations.",
                 "nl": "Schakel correctie voor minimale staat van lading (SoC) in. Wanneer ingeschakeld, past het apparaat het batterijpercentage aan om de minimale staat van lading uit te sluiten. Helpt bij efficiëntieberekeningen.",
-                "de": "Aktivieren Sie die Korrektur für minimalen Ladezustand (SoC). Wenn aktiviert, passt das Gerät den Batterieprozentsatz an, um den minimalen Ladezustand auszuschließen. Hilft bei Effizienzberechnungen.",
-                "fr": "Activez la correction pour l'état de charge minimum (SoC). Lorsqu'activée, l'appareil ajustera le pourcentage de la batterie pour exclure l'état de charge minimum. Aide aux calculs d'efficacité."
+                "de": "Aktivieren Sie die Korrektur für den minimalen Ladezustand (SoC). Wenn aktiviert, passt das Gerät den Batterieprozentsatz an, um den minimalen Ladezustand auszuschließen. Hilft bei Effizienzberechnungen.",
+                "fr": "Activez la correction pour l'état de charge minimum (SoC). Lorsqu'activé, l'appareil ajustera le pourcentage de batterie pour exclure l'état de charge minimum. Aide aux calculs d'efficacité."
               },
               "value": false
             },
@@ -278,14 +278,14 @@
               "label": {
                 "en": "Output power correction",
                 "nl": "Correctie uitgangsvermogen",
-                "de": "Korrektur für Ausgangsleistung",
+                "de": "Korrektur der Ausgangsleistung",
                 "fr": "Correction de la puissance de sortie"
               },
               "hint": {
                 "en": "Correction for output power. When enabled, the device will adjust output power with this number of watts. Helps with efficiency calculations.",
                 "nl": "Correctie voor uitgangsvermogen. Wanneer ingeschakeld, past het apparaat het uitgangsvermogen aan met dit aantal watt. Helpt bij efficiëntieberekeningen.",
-                "de": "Korrektur für Ausgangsleistung. Wenn aktiviert, passt das Gerät das Ausgangsvermogen mit dieser Anzahl an Watt an. Hilft bei Effizienzberechnungen.",
-                "fr": "Correction de la puissance de sortie. Lorsqu'activée, l'appareil ajustera la puissance de sortie avec ce nombre de watts. Aide aux calculs d'efficacité."
+                "de": "Korrektur für die Ausgangsleistung. Wenn aktiviert, passt das Gerät die Ausgangsleistung mit dieser Anzahl an Watt an. Hilft bei Effizienzberechnungen.",
+                "fr": "Correction de la puissance de sortie. Lorsqu'activé, l'appareil ajustera la puissance de sortie avec ce nombre de watts. Aide aux calculs d'efficacité."
               },
               "value": 0
             }
@@ -302,20 +302,20 @@
         "title": {
           "en": "Set power",
           "nl": "Vermogen instellen",
-          "de": "Vermogen einstellen",
-          "fr": "Définir le pouvoir"
+          "de": "Leistung einstellen",
+          "fr": "Régler la puissance"
         },
         "titleFormatted": {
           "en": "Set power to [[power]] watts",
           "nl": "Vermogen instellen op [[power]] watt",
-          "de": "Vermogen einstellen auf [[power]] watt",
-          "fr": "Définir le pouvoir à [[power]] watts"
+          "de": "Leistung auf [[power]] Watt einstellen",
+          "fr": "Régler la puissance à [[power]] watts"
         },
         "hint": {
           "en": "Set the power of the battery. Positive values discharge the battery, negative values charge the battery.",
           "nl": "Stel het vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
-          "de": "Stellen Sie das Vermogen der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
-          "fr": "Définissez le pouvoir de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
+          "de": "Stellen Sie die Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
+          "fr": "Régler la puissance de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
         },
         "args": [
           {
@@ -359,20 +359,20 @@
         "title": {
           "en": "Set output limit (discharge cap)",
           "nl": "Ontlaadlimiet instellen",
-          "de": "Ausgabelimit setzen (Entladegrenze)",
-          "fr": "Définir la limite de sortie (capacité de décharge)"
+          "de": "Ausgangsgrenze einstellen (Entladebegrenzung)",
+          "fr": "Définir la limite de sortie (plafond de décharge)"
         },
         "titleFormatted": {
           "en": "Cap discharge at [[limit]] W (0 = block discharge)",
           "nl": "Ontladen begrenzen op [[limit]] W (0 = blokkeer ontladen)",
-          "de": "Entladegrenze setzen auf [[limit]] W (0 = Entladung blockieren)",
+          "de": "Entladegrenze einstellen auf [[limit]] W (0 = Entladung blockieren)",
           "fr": "Limiter la décharge à [[limit]] W (0 = bloquer la décharge)"
         },
         "hint": {
           "en": "Atomic write of outputLimit only. Does not touch inputLimit, smartMode or acMode. Use 0 to block discharge while allowing solar/grid charging.",
           "nl": "Schrijft alleen outputLimit. Raakt inputLimit, smartMode en acMode niet aan. Gebruik 0 om ontladen te blokkeren terwijl zon/grid laden mag.",
-          "de": "Nur atomares Schreiben von outputLimit. Berührt inputLimit, smartMode oder acMode nicht. Verwenden Sie 0, um die Entladung zu blockieren, während Solarenergie/Grid-Laden erlaubt ist.",
-          "fr": "Écriture atomique de outputLimit uniquement. Ne touche pas inputLimit, smartMode ou acMode. Utilisez 0 pour bloquer la décharge tout en autorisant le chargement solaire/réseau."
+          "de": "Nur outputLimit wird atomar geschrieben. Berührt inputLimit, smartMode oder acMode nicht. Verwenden Sie 0, um die Entladung zu blockieren, während Solarenergie/Grid-Laden erlaubt ist.",
+          "fr": "Écriture atomique de outputLimit uniquement. Ne touche pas inputLimit, smartMode ou acMode. Utilisez 0 pour bloquer la décharge tout en autorisant le chargement solaire/grille."
         },
         "args": [
           {
@@ -400,20 +400,20 @@
         "title": {
           "en": "Set minimum SOC",
           "nl": "Minimum-SOC instellen",
-          "de": "Minimalen SOC setzen",
-          "fr": "Définir le SOC minimum"
+          "de": "Minimum SoC einstellen",
+          "fr": "Définir le SoC minimum"
         },
         "titleFormatted": {
           "en": "Set min SOC to [[percent]]% (Zenki refuses to discharge below)",
           "nl": "Minimum-SOC op [[percent]]% (Zenki ontlaadt niet dieper)",
-          "de": "Minimalen SOC auf [[percent]]% setzen (Zenki verweigert Entladung unterhalb)",
-          "fr": "Définir le SOC minimum à [[percent]]% (Zenki refuse de décharger en dessous)"
+          "de": "Minimum SoC auf [[percent]]% einstellen (Zenki verweigert Entladung unterhalb)",
+          "fr": "Définir le SoC minimum à [[percent]]% (Zenki refuse de décharger en dessous)"
         },
         "hint": {
           "en": "Atomic write of minSoc only. Use as alternative discharge-blocker: set min-SOC to current SOC and Zenki refuses to discharge further. Reverts in HA take 'few minutes' (per Zendure-HA #838). Range clamped to 5-50% for battery health.",
           "nl": "Schrijft alleen minSoc. Alternatief voor blokkade: zet min-SOC op huidige SOC en Zenki ontlaadt niet verder. Revert in HA duurt 'enkele minuten' (per Zendure-HA #838). Range geklemd op 5-50% voor batterijgezondheid.",
-          "de": "Nur atomares Schreiben von minSoc. Als alternatives Entladeblocker verwenden: Setzen Sie min-SOC auf aktuellen SOC und Zenki verweigert weitere Entladung. Zurücksetzen in HA dauert 'einige Minuten' (pro Zendure-HA #838). Bereich auf 5-50% für Batterieschutz geklemmt.",
-          "fr": "Écriture atomique de minSoc uniquement. Utilisez comme bloqueur de décharge alternatif : définissez le min-SOC sur le SOC actuel et Zenki refuse de décharger davantage. Les retours en arrière dans HA prennent 'quelques minutes' (par Zendure-HA #838). Plage limitée à 5-50% pour la santé de la batterie."
+          "de": "Nur minSoc wird atomar geschrieben. Als alternatives Entladeblocker verwenden: Setzen Sie min-SOC auf aktuellen SOC und Zenki verweigert weitere Entladung. Zurücksetzen in HA dauert 'einige Minuten' (gemäß Zendure-HA #838). Bereich auf 5-50% begrenzt für Batteriegesundheit.",
+          "fr": "Écriture atomique de minSoc uniquement. À utiliser comme bloqueur de décharge alternatif : définissez min-SOC sur le SOC actuel et Zenki refuse de décharger davantage. Les retours en arrière dans HA prennent 'quelques minutes' (selon Zendure-HA #838). Plage limitée à 5-50% pour la santé de la batterie."
         },
         "args": [
           {
@@ -441,20 +441,20 @@
         "title": {
           "en": "Set bypass mode",
           "nl": "Bypass-modus instellen",
-          "de": "Bypass-Modus setzen",
-          "fr": "Définir le mode bypass"
+          "de": "Bypass-Modus einstellen",
+          "fr": "Définir le mode de contournement"
         },
         "titleFormatted": {
           "en": "Set bypass mode to [[mode]]",
           "nl": "Bypass-modus op [[mode]]",
-          "de": "Bypass-Modus auf [[mode]] setzen",
-          "fr": "Définir le mode bypass à [[mode]]"
+          "de": "Bypass-Modus auf [[mode]]",
+          "fr": "Définir le mode de contournement sur [[mode]]"
         },
         "hint": {
           "en": "Atomic write of passMode. Auto = follow firmware logic, Off = bypass disabled, On = force grid-passthrough (e.g. during low SOC or storm).",
           "nl": "Schrijft alleen passMode. Auto = firmware bepaalt, Uit = bypass uit, Aan = grid-passthrough forceren (bv. bij lage SOC of onweer).",
-          "de": "Nur atomares Schreiben von passMode. Auto = Firmware-Logik folgen, Aus = Bypass deaktiviert, Ein = Grid-Passthrough erzwingen (z.B. bei niedrigem SOC oder Sturm).",
-          "fr": "Écriture atomique de passMode. Auto = suivre la logique du firmware, Off = bypass désactivé, On = forcer le passage en réseau (ex : pendant un faible SOC ou une tempête)."
+          "de": "Nur passMode wird atomar geschrieben. Auto = Firmware-Logik folgen, Aus = Bypass deaktiviert, Ein = Grid-Passthrough erzwingen (z.B. bei niedrigem SOC oder Sturm).",
+          "fr": "Écriture atomique de passMode. Auto = suivre la logique du firmware, Off = contournement désactivé, On = forcer le passage en réseau (par ex. pendant un faible SoC ou une tempête)."
         },
         "args": [
           {
@@ -502,20 +502,20 @@
         "title": {
           "en": "Set grid export mode",
           "nl": "Netinjectie-modus instellen",
-          "de": "Netzexport-Modus setzen",
-          "fr": "Définir le mode d'export réseau"
+          "de": "Netzeinspeisungsmodus einstellen",
+          "fr": "Définir le mode d'exportation du réseau"
         },
         "titleFormatted": {
           "en": "Set grid export to [[mode]]",
           "nl": "Netinjectie op [[mode]]",
-          "de": "Netzexport auf [[mode]] setzen",
-          "fr": "Définir l'export réseau à [[mode]]"
+          "de": "Netzeinspeisung auf [[mode]]",
+          "fr": "Définir l'exportation du réseau sur [[mode]]"
         },
         "hint": {
           "en": "Atomic write of gridReverse. Disabled = no export, Allow = export enabled, Forbidden = firmware blocks export. Useful for negative-price tariffs (Tibber) where you want to stop exporting temporarily.",
           "nl": "Schrijft alleen gridReverse. Uit = geen netinjectie, Toestaan = injectie aan, Verboden = firmware blokkeert injectie. Handig voor negatieve prijzen (Tibber) als je tijdelijk niet wil terugleveren.",
-          "de": "Nur atomares Schreiben von gridReverse. Deaktiviert = kein Export, Erlaubt = Export aktiviert, Verboten = Firmware blockiert Export. Nützlich für negative Preistarife (Tibber), bei denen du temporär den Export stoppen möchtest.",
-          "fr": "Écriture atomique de gridReverse. Désactivé = pas d'export, Autorisé = export activé, Interdit = firmware bloque l'export. Utile pour les tarifs à prix négatif (Tibber) où vous souhaitez arrêter temporairement l'export."
+          "de": "Nur gridReverse wird atomar geschrieben. Deaktiviert = keine Einspeisung, Erlaubt = Einspeisung aktiviert, Verboten = Firmware blockiert Einspeisung. Nützlich für negative Preistarife (Tibber), bei denen du temporär keine Einspeisung wünschst.",
+          "fr": "Écriture atomique de gridReverse. Désactivé = pas d'exportation, Autorisé = exportation activée, Interdit = le firmware bloque l'exportation. Utile pour les tarifs à prix négatif (Tibber) lorsque tu veux arrêter temporairement l'exportation."
         },
         "args": [
           {
@@ -587,8 +587,8 @@
       "title": {
         "en": "Grid export",
         "nl": "Netinjectie",
-        "de": "Netzexport",
-        "fr": "Export réseau"
+        "de": "Netzeinspeisung",
+        "fr": "Injection réseau"
       },
       "values": [
         {
@@ -605,7 +605,7 @@
           "title": {
             "en": "Allow",
             "nl": "Toestaan",
-            "de": "Erlaubt",
+            "de": "Erlauben",
             "fr": "Autorisé"
           }
         },
@@ -656,7 +656,7 @@
           "title": {
             "en": "On",
             "nl": "Aan",
-            "de": "Ein",
+            "de": "Eingeschaltet",
             "fr": "Allumé"
           }
         }
