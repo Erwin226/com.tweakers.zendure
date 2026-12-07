@@ -17,10 +17,22 @@
     "meter_power.charged",
     "meter_power.discharged",
     "efficiency",
+    "battery_state",
+    "daily_cycles",
+    "measure_temperature.battery",
     "pass_mode",
     "grid_reverse"
   ],
   "capabilitiesOptions": {
+    "measure_temperature.battery": {
+      "title": {
+        "en": "Battery temperature",
+        "nl": "Batterijtemperatuur",
+        "de": "Batterietemperatur",
+        "fr": "Température de la batterie"
+      },
+      "insights": true
+    },
     "measure_power.charge": {
       "title": {
         "en": "Charge power",
@@ -173,6 +185,26 @@
             "fr": "Correction de la puissance de sortie. Lorsqu'activé, l'appareil ajustera la puissance de sortie avec ce nombre de watts. Aide aux calculs d'efficacité."
           },
           "value": 0
+        },
+        {
+          "id": "battery_capacity_kwh",
+          "type": "number",
+          "label": {
+            "en": "Battery capacity (kWh)",
+            "nl": "Accucapaciteit (kWh)",
+            "de": "Batteriekapazität (kWh)",
+            "fr": "Capacité de la batterie (kWh)"
+          },
+          "hint": {
+            "en": "Total usable capacity of the connected batteries. Used to calculate the cycles of today. Leave at 0 to disable.",
+            "nl": "Totale bruikbare capaciteit van de aangesloten accu's. Wordt gebruikt voor de accucycli van vandaag. Laat op 0 staan om uit te schakelen.",
+            "de": "Gesamte nutzbare Kapazität der angeschlossenen Batterien. Wird für die Zyklen heute verwendet. Auf 0 lassen zum Deaktivieren.",
+            "fr": "Capacité utilisable totale des batteries connectées. Utilisée pour les cycles d'aujourd'hui. Laisser à 0 pour désactiver."
+          },
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 0.1
         }
       ]
     }

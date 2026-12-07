@@ -1,0 +1,42 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Battery status",
+    "nl": "Accustatus",
+    "de": "Batteriestatus",
+    "fr": "État de la batterie"
+  },
+  "values": [
+    {
+      "id": "idle",
+      "title": {
+        "en": "Standby",
+        "nl": "Standby",
+        "de": "Standby",
+        "fr": "Veille"
+      }
+    },
+    {
+      "id": "charging",
+      "title": {
+        "en": "Charging",
+        "nl": "Laden",
+        "de": "Laden",
+        "fr": "Charge"
+      }
+    },
+    {
+      "id": "discharging",
+      "title": {
+        "en": "Discharging",
+        "nl": "Ontladen",
+        "de": "Entladen",
+        "fr": "Décharge"
+      }
+    }
+  ],
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "insights": false
+}

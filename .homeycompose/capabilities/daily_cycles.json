@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Cycles today",
+    "nl": "Accucycli vandaag",
+    "de": "Zyklen heute",
+    "fr": "Cycles aujourd'hui"
+  },
+  "decimals": 3,
+  "min": 0,
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "insights": true
+}

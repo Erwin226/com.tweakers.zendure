@@ -1,0 +1,13 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Monitor ZENKI charge limit",
+    "nl": "ZENKI laadlimiet bewaken",
+    "de": "ZENKI-Ladegrenze überwachen",
+    "fr": "Surveiller la limite de charge ZENKI"
+  },
+  "uiComponent": "toggle",
+  "getable": true,
+  "setable": true,
+  "insights": false
+}

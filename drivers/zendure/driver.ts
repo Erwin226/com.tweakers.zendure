@@ -27,6 +27,16 @@ type SetGridReverseArgs = {
   mode: string;
 };
 
+type SetZenkiLimitArgs = {
+  device: ZendureDevice;
+  limit: number;
+};
+
+type MonitorZenkiArgs = {
+  device: ZendureDevice;
+  mode: string;
+};
+
 module.exports = class MyDriver extends Homey.Driver {
   private manualCandidates: any[] = [];
 
@@ -35,6 +45,30 @@ module.exports = class MyDriver extends Homey.Driver {
    */
   async onInit() {
     this.log('MyDriver has been initialized');
+
+    this.homey.flow.getActionCard('set-zenki-charge')
+      .registerRunListener(async ({ device, limit }: SetZenkiLimitArgs) => {
+        await device.setZenkiLimit('chargeMaxLimit', limit);
+        return true;
+      });
+
+    this.homey.flow.getActionCard('set-zenki-discharge')
+      .registerRunListener(async ({ device, limit }: SetZenkiLimitArgs) => {
+        await device.setZenkiLimit('inverseMaxPower', limit);
+        return true;
+      });
+
+    this.homey.flow.getActionCard('monitor-zenki-charge')
+      .registerRunListener(async ({ device, mode }: MonitorZenkiArgs) => {
+        await device.setZenkiMonitoring('chargeMaxLimit', mode === 'on');
+        return true;
+      });
+
+    this.homey.flow.getActionCard('monitor-zenki-discharge')
+      .registerRunListener(async ({ device, mode }: MonitorZenkiArgs) => {
+        await device.setZenkiMonitoring('inverseMaxPower', mode === 'on');
+        return true;
+      });
 
     this.homey.flow.getActionCard('set-power')
       .registerRunListener(async ({ device, power }: SetPowerArgs) => {
