@@ -30,8 +30,8 @@
             "de": "800",
             "fr": "800"
           },
-          "min": -3000,
-          "max": 3000,
+          "min": -4000,
+          "max": 4000,
           "step": 1
         }
       ]
@@ -76,7 +76,7 @@
             "fr": "0"
           },
           "min": 0,
-          "max": 3000,
+          "max": 4000,
           "step": 1
         }
       ]
@@ -244,10 +244,10 @@
         "fr": "Régler la puissance de charge maximale ZENKI à [[limit]] W"
       },
       "hint": {
-        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (3000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
-        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 3000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
-        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 3000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
-        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (3000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (4000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 4000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 4000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (4000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
       },
       "args": [
         {
@@ -260,7 +260,7 @@
             "fr": "1500"
           },
           "min": 0,
-          "max": 3000,
+          "max": 4000,
           "step": 1
         }
       ]
@@ -280,10 +280,10 @@
         "fr": "Régler la puissance de décharge maximale ZENKI à [[limit]] W"
       },
       "hint": {
-        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (3000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
-        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 3000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
-        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 3000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
-        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (3000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
+        "en": "Writes the ZENKI limit (chargeMaxLimit / inverseMaxPower), 0 up to the model maximum (4000 W at most). Only works on models whose supported range has been verified; other models report an error and keep read-only limits.",
+        "nl": "Schrijft de ZENKI-limiet (chargeMaxLimit / inverseMaxPower), 0 tot het maximum van het model (hoogstens 4000 W). Werkt alleen op modellen waarvan het ondersteunde bereik is geverifieerd; andere modellen geven een fout en houden alleen-lezen limieten.",
+        "de": "Schreibt die ZENKI-Grenze (chargeMaxLimit / inverseMaxPower), 0 bis zum Maximum des Modells (höchstens 4000 W). Funktioniert nur bei Modellen mit verifiziertem Bereich; andere Modelle melden einen Fehler und behalten schreibgeschützte Grenzen.",
+        "fr": "Écrit la limite ZENKI (chargeMaxLimit / inverseMaxPower), de 0 au maximum du modèle (4000 W au plus). Ne fonctionne que sur les modèles dont la plage est vérifiée ; les autres modèles renvoient une erreur et gardent des limites en lecture seule."
       },
       "args": [
         {
@@ -296,7 +296,7 @@
             "fr": "1500"
           },
           "min": 0,
-          "max": 3000,
+          "max": 4000,
           "step": 1
         }
       ]
