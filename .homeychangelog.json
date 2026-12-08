@@ -124,5 +124,12 @@
     "nl": "Franse en Duitse vertalingen voor alle flows en instellingen.",
     "de": "Französische und deutsche Übersetzungen für alle Flows und Einstellungen.",
     "fr": "Traductions en français et en allemand pour tous les flux et paramètres."
+  },
+ "1.1.1": {
+    "en": "Zendure P1 meter now recognized as a smart meter device in Homey's Energy Tab. Add ZENKI power limit control, battery monitoring and optional watchdog.",
+    "nl": "Zendure P1 meter nu herkend als een slimme meter in Homey's Energie Tab. Voeg ZENKI vermogenslimietregeling, batterijbewaking en optionele watchdog toe.",
+    "de": "Zendure P1-Messgerät wird jetzt als Smart-Meter-Gerät in Homeys Energie-Tab erkannt. Fügen Sie ZENKI-Leistungsbegrenzungssteuerung, Batteriemonitoring und optionalen Watchdog hinzu.",
+    "fr": "Le compteur Zendure P1 est désormais reconnu comme un appareil de comptage intelligent dans l'onglet Énergie de Homey. Ajoutez le contrôle de la limite de puissance ZENKI, la surveillance de la batterie et un watchdog optionnel."
+    
   }
 }

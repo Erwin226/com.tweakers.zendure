@@ -8,6 +8,7 @@ Hauptfunktionen:
 - Insgesamt geladene und entladene Energie erfassen (zur Berechnung des Gesamtwirkungsgrads)
 - Batteriestatus (Standby, Laden, Entladen), Batterietemperatur und Zyklen heute
 - ZENKI-Flow-Karten für maximale Lade- und Entladeleistung mit angeforderter und aktueller Grenze sowie eine optionale Überwachung
+- Stellt die vom Zendure P1 importierte und exportierte Energie für Homey Energy bereit, berechnet auf Basis vorzeichenbehafteter Leistungsmesswerte
 
 Die App unterstützt folgende Modelle:
 - P1 Meter
@@ -41,5 +42,5 @@ ZENKI-Leistungsgrenzen (Flow-Karten):
 - Das Deaktivieren stoppt nur die Korrekturen; die Grenze im Gerät wird nicht geändert.
 
 Einschränkungen:
-- Die normale Leistungssteuerung ist auf 2400 W begrenzt, außer beim SolarFlow 3000 Mix AC+ (Produktkennung solarFlow3000MixAC+, über die lokale API verifiziert): 0-3000 W für die normale Leistungssteuerung und für beide ZENKI-Grenzen.
-- Andere Modelle behalten das bisherige Verhalten. Höhere Grenzen werden für nicht verifizierte Modelle nicht angenommen.
+- Die Leistungsregelung ist je nach spezifischer Modellspezifikation begrenzt.
+

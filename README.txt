@@ -8,6 +8,7 @@ Key features:
 - Counts total charged and discharged energy (for calculating round trip efficiency)
 - Battery status (standby, charging, discharging), battery temperature and cycles of today
 - ZENKI maximum charge and discharge power Flow cards with requested and actual limits, plus an optional watchdog
+- Exposes Zendure P1 imported and exported energy to Homey Energy, calculated from signed power readings
 
 The app supports the following models:
 - P1 Meter
@@ -41,5 +42,4 @@ Watchdog (optional, off by default, charge and discharge independent):
 - Disabling it only stops corrections; it does not change the limit on the device.
 
 Limitations:
-- Normal power control is limited to 2400 W, except for the SolarFlow 3000 Mix AC+ (product identifier solarFlow3000MixAC+, verified against the local API): 0-3000 W for normal power control and for both ZENKI limits.
-- Other models keep the existing behaviour. Higher limits are not assumed for models that have not been verified.
+- Power control is limited based on the specific model specification.

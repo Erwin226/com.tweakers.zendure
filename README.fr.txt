@@ -8,6 +8,7 @@ Fonctionnalités principales :
 - Comptabiliser l’énergie totale chargée et déchargée (pour calculer le rendement aller-retour)
 - État de la batterie (veille, charge, décharge), température de la batterie et cycles du jour
 - Cartes Flow ZENKI pour la puissance maximale de charge et de décharge avec limite demandée et réelle, plus une surveillance optionnelle
+- Expose les données d'énergie importée et exportée du Zendure P1 à Homey Energy, calculées à partir de relevés de puissance signés
 
 L’application prend en charge les modèles suivants :
 - P1 Meter
@@ -41,5 +42,5 @@ Surveillance (optionnelle, désactivée par défaut, charge et décharge indépe
 - La désactivation arrête seulement les corrections ; la limite sur l’appareil n’est pas modifiée.
 
 Limitations :
-- Le contrôle de puissance normal est limité à 2400 W, sauf pour le SolarFlow 3000 Mix AC+ (identifiant de produit solarFlow3000MixAC+, vérifié via l’API locale) : 0-3000 W pour le contrôle de puissance normal et pour les deux limites ZENKI.
-- Les autres modèles conservent le comportement existant. Aucune limite plus élevée n’est supposée pour les modèles non vérifiés.
+- Le contrôle de la puissance est limité en fonction des spécifications du modèle concerné.
+

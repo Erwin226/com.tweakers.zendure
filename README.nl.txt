@@ -8,6 +8,7 @@ Belangrijkste functies:
 - Telt de totale geladen en ontladen energie (voor het berekenen van het rendement op ronde-reisbasis)
 - Batterijstatus (standby, laden, ontladen), batterijtemperatuur en cycli van vandaag
 - ZENKI Flow-kaarten voor maximaal laad- en ontlaadvermogen met gevraagde en actuele limiet, plus een optionele bewaking
+- Stelt de door de Zendure P1 geïmporteerde en geëxporteerde energie beschikbaar aan Homey Energy, berekend op basis van ondertekende vermogensmetingen
 
 De app ondersteunt de volgende modellen:
 - P1 Meter
@@ -41,5 +42,5 @@ Bewaking (optioneel, standaard uit, laden en ontladen onafhankelijk):
 - Uitschakelen stopt alleen de correcties; de limiet op het apparaat wordt niet gewijzigd.
 
 Beperkingen:
-- Normale vermogensregeling is beperkt tot 2400 W, behalve voor de SolarFlow 3000 Mix AC+ (productidentificatie solarFlow3000MixAC+, geverifieerd via de lokale API): 0-3000 W voor normale vermogensregeling en voor beide ZENKI-limieten.
-- Andere modellen behouden het bestaande gedrag. Hogere limieten worden niet aangenomen voor niet-geverifieerde modellen.
+- Vermogensregeling is beperkt op basis van de specifieke modelspecificatie.
+
