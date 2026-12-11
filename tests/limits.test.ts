@@ -5,7 +5,7 @@ import { DEFAULT_LIMITS, MODEL_LIMITS, resolveLimits } from '../drivers/zendure/
 test('SolarFlow 3000 Mix AC+ is matched by its exact product identifier', () => {
   const { model, limits } = resolveLimits('solarFlow3000MixAC+');
   assert.equal(model, 'SolarFlow 3000 Mix AC+');
-  assert.deepEqual(limits, { power: 3000, chargeMaxLimit: 3000, inverseMaxPower: 3000 });
+  assert.deepEqual(limits, { ChargePower: 3000, DischargePower: 3000, chargeMaxLimit: 3000, inverseMaxPower: 3000 });
 });
 
 test('matching ignores case and surrounding whitespace only', () => {
@@ -31,7 +31,8 @@ test('unknown, missing and invalid products keep the community behaviour', () =>
     const { model, limits } = resolveLimits(product);
     assert.equal(model, undefined);
     assert.equal(limits, DEFAULT_LIMITS);
-    assert.equal(limits.power, 2400);
+    assert.equal(limits.ChargePower, 2400);
+    assert.equal(limits.DischargePower, 2400);
     // ZENKI limits are not established, so ZENKI writes stay disabled
     assert.equal(limits.chargeMaxLimit, undefined);
     assert.equal(limits.inverseMaxPower, undefined);

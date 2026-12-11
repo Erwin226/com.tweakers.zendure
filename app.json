@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tweakers.zendure",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -274,6 +274,17 @@
           },
           "children": [
             {
+              "id": "model_name",
+              "type": "label",
+              "label": {
+                "en": "Model",
+                "nl": "Model",
+                "de": "Modell",
+                "fr": "Modèle"
+              },
+              "value": ""
+            },
+            {
               "id": "ip_address",
               "type": "text",
               "label": {
@@ -289,6 +300,58 @@
                 "fr": "Entrez l'adresse IP de la batterie."
               },
               "value": ""
+            },
+            {
+              "id": "zendure_polling_interval_seconds",
+              "type": "number",
+              "label": {
+                "en": "Batterij polling interval",
+                "nl": "Batterij polling interval",
+                "de": "Batterie-Abfrageintervall",
+                "fr": "Intervalle de sondage de la batterie"
+              },
+              "hint": {
+                "en": "Time between updates of the battery information.  A value that is too small (less than 10 seconds) can make the battery unstable",
+                "nl": "Tijd tussen updates van de batterij-informatie. Een te kleine waarde (minder dan 10 seconden) kan de batterij instabiel maken",
+                "de": "Zeit zwischen Aktualisierungen der Batteriedaten. Ein zu kleiner Wert (weniger als 10 Sekunden) kann die Batterie instabil machen",
+                "fr": "Temps entre les mises à jour des informations de la batterie. Une valeur trop faible (moins de 10 secondes) peut rendre la batterie instable"
+              },
+              "value": 15,
+              "min": 5,
+              "max": 3600,
+              "step": 1,
+              "units": {
+                "en": "seconds",
+                "nl": "seconden",
+                "de": "Sekunden",
+                "fr": "secondes"
+              }
+            },
+            {
+              "id": "zenki_min_correction_interval_seconds",
+              "type": "number",
+              "label": {
+                "en": "Tijd between ZENKI corrections",
+                "nl": "Tijd tussen ZENKI-correcties",
+                "de": "Zeit zwischen ZENKI-Korrekturen",
+                "fr": "Temps entre les corrections ZENKI"
+              },
+              "hint": {
+                "en": "Time between automatic ZENKI limit corrections. A value that is too small (less than 10 seconds) can make the battery unstable",
+                "nl": "Tijd tussen automatische ZENKI-limietcorrecties. Een te kleine waarde (minder dan 10 seconden) kan de batterij instabiel maken",
+                "de": "Zeit zwischen automatischen ZENKI-Grenzkorrekturen. Ein zu kleiner Wert (weniger als 10 Sekunden) kann die Batterie instabil machen",
+                "fr": "Temps entre les corrections automatiques de limite ZENKI. Une valeur trop faible (moins de 10 secondes) peut rendre la batterie instable"
+              },
+              "value": 10,
+              "min": 5,
+              "max": 3600,
+              "step": 1,
+              "units": {
+                "en": "seconds",
+                "nl": "seconden",
+                "de": "Sekunden",
+                "fr": "secondes"
+              }
             },
             {
               "id": "minsoc_correction",
@@ -342,7 +405,7 @@
               "value": 0,
               "min": 0,
               "max": 100,
-              "step": 0.1
+              "step": 0.01
             }
           ]
         }

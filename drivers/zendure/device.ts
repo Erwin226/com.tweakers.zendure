@@ -2,6 +2,9 @@ import Homey, { DiscoveryResultMDNSSD } from 'homey';
 import { PowerLimits, ZenkiProperty, resolveLimits } from './limits';
 
 const ZENKI_MIN_CORRECTION_INTERVAL_MS = 10000;
+const ZENDURE_POLLING_INTERVAL_MS = 15000;
+const MIN_CONFIGURABLE_INTERVAL_SECONDS = 3;
+const MAX_CONFIGURABLE_INTERVAL_SECONDS = 3600;
 
 const ZENKI_PROPERTIES: ZenkiProperty[] = ['chargeMaxLimit', 'inverseMaxPower'];
 
@@ -38,6 +41,7 @@ class ZendureDevice extends Homey.Device {
 
   private pollInterval?: NodeJS.Timeout;
   private polling = false;
+  private zenkiMinCorrectionIntervalSeconds = ZENKI_MIN_CORRECTION_INTERVAL_MS / 1000;
   private dailyCycles = { day: '', kWh: 0 };
   private product?: string;
   // Requested ZENKI limits (persisted) and which ZENKI properties the device exposes
@@ -170,6 +174,11 @@ class ZendureDevice extends Homey.Device {
     }
     this.sn = this.getStoreValue('sn');
     this.product = this.getStoreValue('product') || undefined;
+    this.zenkiMinCorrectionIntervalSeconds = this.getConfiguredIntervalSeconds(
+      'zenki_min_correction_interval_seconds',
+      ZENKI_MIN_CORRECTION_INTERVAL_MS / 1000
+    );
+    await this.setSettings({ model_name: resolveLimits(this.product).model ?? '' });
     await this.loadZenki();
     this.chargeMeter = this.getStoreValue('chargeMeter') || 0;
     this.dischargeMeter = this.getStoreValue('dischargeMeter') || 0;
@@ -199,9 +208,10 @@ class ZendureDevice extends Homey.Device {
       throw new Error('Invalid power value');
     }
 
-    const maxPower = this.getLimits().power;
-    if (Math.abs(power) > maxPower) {
-      throw new Error(`Power must be between -${maxPower} and ${maxPower} W for this device`);
+    const minPower = -this.getLimits().ChargePower;
+    const maxPower = this.getLimits().DischargePower;
+    if (power > maxPower || power < minPower) {
+      throw new Error(`Power must be between ${minPower} and ${maxPower} W for this device`);
     }
 
     this.log(`Setting power to: ${power}W`);
@@ -227,7 +237,7 @@ class ZendureDevice extends Homey.Device {
       throw new Error('Invalid output limit');
     }
 
-    const limit = Math.max(0, Math.min(this.getLimits().power, Math.round(rawLimit)));
+    const limit = Math.max(0, Math.min(this.getLimits().DischargePower, Math.round(rawLimit)));
     this.log(`Setting output limit to: ${limit}W (raw=${rawLimit})`);
 
     try {
@@ -288,9 +298,9 @@ class ZendureDevice extends Homey.Device {
   }
 
   /**
-   * Start polling the device every 15 seconds
+   * Start polling the device at the configured interval.
    */
-  private startPolling() {
+  private startPolling(intervalMs?: number) {
     if (this.pollInterval) return;
     const tick = async () => {
       // Skip this tick if the previous poll is still running (slow device/network)
@@ -305,7 +315,13 @@ class ZendureDevice extends Homey.Device {
       }
     };
     void tick();
-    this.pollInterval = setInterval(tick, 15000);
+    this.pollInterval = setInterval(
+      tick,
+      intervalMs ?? this.getConfiguredIntervalSeconds(
+        'zendure_polling_interval_seconds',
+        ZENDURE_POLLING_INTERVAL_MS / 1000
+      ) * 1000
+    );
   }
 
   /**
@@ -360,6 +376,7 @@ class ZendureDevice extends Homey.Device {
       if (retry < 1) {
         return await this.sendRequestNow(properties, retry + 1);
       }
+      throw error;
     }
   }
 
@@ -372,7 +389,18 @@ class ZendureDevice extends Homey.Device {
     const endpoint = `http://${this.ip}/properties/report`;
     try {
       const fetch = (await import('node-fetch')).default;
-      const response = await fetch(endpoint, { method: 'GET' });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      let response;
+      let result: any;
+      try {
+        response = await fetch(endpoint, { method: 'GET', signal: controller.signal });
+        if (response.ok) {
+          result = await response.json() as any;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
 
       if (!response.ok) {
         if (retry < 1) {
@@ -383,13 +411,15 @@ class ZendureDevice extends Homey.Device {
         return;
       }
     
-      // Get the response
-      const result = await response.json() as any;
       this.log(`Result: ${this.ip} ${JSON.stringify(result)}`);
 
       if (!result || !result.properties) {
-        this.setUnavailable();
         this.log(`No properties received`);
+        if (retry < 1) {
+          await this.pollDevice(retry + 1);
+          return;
+        }
+        this.setUnavailable();
         return;
       }
 
@@ -429,8 +459,12 @@ class ZendureDevice extends Homey.Device {
 
       // Only treat as invalid when truly missing (0 is valid!)
       if (this.currentValues.outputHomePower === undefined || this.currentValues.gridInputPower === undefined) {
-        this.setUnavailable();
         this.log(`No power values received`);
+        if (retry < 1) {
+          await this.pollDevice(retry + 1);
+          return;
+        }
+        this.setUnavailable();
         return;
       }
 
@@ -585,6 +619,7 @@ class ZendureDevice extends Homey.Device {
       this.product = result.product;
       await this.setStoreValue('product', result.product).catch(this.error.bind(this));
       const { model } = resolveLimits(this.product);
+      await this.setSettings({ model_name: model ?? '' });
       this.log(model
         ? `Product "${this.product}" is ${model}`
         : `Product "${this.product}" is not in the model table: community power limits apply and ZENKI limits are read-only`);
@@ -620,7 +655,8 @@ class ZendureDevice extends Homey.Device {
     if (this.getZenkiMax(property) === undefined || !this.zenkiMonitor[property] || target === undefined || actual <= target) return;
 
     const now = Date.now();
-    if (now - (this.zenkiLastCorrection[property] ?? 0) < ZENKI_MIN_CORRECTION_INTERVAL_MS) return;
+    if (now - (this.zenkiLastCorrection[property] ?? 0)
+      < this.zenkiMinCorrectionIntervalSeconds * 1000) return;
     this.zenkiLastCorrection[property] = now;
     const revision = this.zenkiRevision[property] ?? 0;
 
@@ -827,6 +863,28 @@ class ZendureDevice extends Homey.Device {
   }): Promise<string | void> {
     this.log('MyDevice settings were changed');
 
+    let updatedPollingIntervalSeconds: number | undefined;
+    let updatedZenkiCorrectionIntervalSeconds: number | undefined;
+    for (const setting of ['zenki_min_correction_interval_seconds', 'zendure_polling_interval_seconds']) {
+      if (!changedKeys.includes(setting)) continue;
+      const interval = newSettings[setting];
+      if (typeof interval !== 'number'
+        || !Number.isInteger(interval)
+        || interval < MIN_CONFIGURABLE_INTERVAL_SECONDS
+        || interval > MAX_CONFIGURABLE_INTERVAL_SECONDS) {
+        throw new Error(`Interval must be an integer between ${MIN_CONFIGURABLE_INTERVAL_SECONDS} and ${MAX_CONFIGURABLE_INTERVAL_SECONDS} seconds`);
+      }
+      if (setting === 'zendure_polling_interval_seconds') {
+        updatedPollingIntervalSeconds = interval;
+      } else {
+        updatedZenkiCorrectionIntervalSeconds = interval;
+      }
+    }
+
+    if (updatedZenkiCorrectionIntervalSeconds !== undefined) {
+      this.zenkiMinCorrectionIntervalSeconds = updatedZenkiCorrectionIntervalSeconds;
+    }
+
     if (changedKeys.includes('ip_address')) {
       const configuredIp = String(newSettings.ip_address || '').trim();
       if (!this.isValidIp(configuredIp)) {
@@ -837,8 +895,31 @@ class ZendureDevice extends Homey.Device {
       await this.setStoreValue('ip', configuredIp);
       this.log(`IP address changed to ${configuredIp}`);
       await this.pollDevice();
-      this.startPolling();
     }
+
+    const pollingIntervalChanged = changedKeys.includes('zendure_polling_interval_seconds');
+    if (pollingIntervalChanged) this.stopPolling();
+    if (this.ip && (changedKeys.includes('ip_address') || pollingIntervalChanged)) {
+      this.startPolling(
+        updatedPollingIntervalSeconds === undefined ? undefined : updatedPollingIntervalSeconds * 1000
+      );
+    }
+  }
+
+  private getConfiguredIntervalSeconds(
+    setting: 'zenki_min_correction_interval_seconds' | 'zendure_polling_interval_seconds',
+    defaultValueSeconds: number
+  ): number {
+    const interval = this.getSetting(setting);
+    if (typeof interval === 'number'
+      && Number.isInteger(interval)
+      && interval >= MIN_CONFIGURABLE_INTERVAL_SECONDS
+      && interval <= MAX_CONFIGURABLE_INTERVAL_SECONDS) {
+      return interval;
+    }
+
+    this.error(`Invalid ${setting} setting; using default value ${defaultValueSeconds} seconds`);
+    return defaultValueSeconds;
   }
 
   private isValidIp(ip: unknown): ip is string {

@@ -130,6 +130,11 @@
     "nl": "Zendure P1 meter nu herkend als een slimme meter in Homey's Energie Tab. Voeg ZENKI vermogenslimietregeling, batterijbewaking en optionele watchdog toe.",
     "de": "Zendure P1-Messgerät wird jetzt als Smart-Meter-Gerät in Homeys Energie-Tab erkannt. Fügen Sie ZENKI-Leistungsbegrenzungssteuerung, Batteriemonitoring und optionalen Watchdog hinzu.",
     "fr": "Le compteur Zendure P1 est désormais reconnu comme un appareil de comptage intelligent dans l'onglet Énergie de Homey. Ajoutez le contrôle de la limite de puissance ZENKI, la surveillance de la batterie et un watchdog optionnel."
-    
+  },
+  "1.1.2": {
+    "en": "Added additional device settings. New battery icon. Communication with battery improved (always 2 tries and failed attempts will throw an error).",
+    "nl": "Extra apparaatinstellingen toegevoegd. Nieuw batterij-icoon. Communicatie met batterij verbeterd (altijd 2 pogingen en mislukte pogingen veroorzaken een fout).",
+    "de": "Zusätzliche Geräteeinstellungen hinzugefügt. Neues Batterie-Symbol. Kommunikation mit der Batterie verbessert (immer 2 Versuche und fehlgeschlagene Versuche werfen einen Fehler).",
+    "fr": "Paramètres supplémentaires de l'appareil ajoutés. Nouvelle icône de batterie. Communication avec la batterie améliorée (toujours 2 tentatives et les tentatives échouées provoquent une erreur)."
   }
 }
