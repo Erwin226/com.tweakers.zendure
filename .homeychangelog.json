@@ -136,11 +136,11 @@
     "nl": "Extra apparaatinstellingen toegevoegd. Nieuw batterij-icoon. Communicatie met batterij verbeterd (altijd 2 pogingen en mislukte pogingen veroorzaken een fout).",
     "de": "Zusätzliche Geräteeinstellungen hinzugefügt. Neues Batterie-Symbol. Kommunikation mit der Batterie verbessert (immer 2 Versuche und fehlgeschlagene Versuche werfen einen Fehler).",
     "fr": "Paramètres supplémentaires de l'appareil ajoutés. Nouvelle icône de batterie. Communication avec la batterie améliorée (toujours 2 tentatives et les tentatives échouées provoquent une erreur)."
-  }
-}
+  },
   "1.1.3": {
     "en": "Code optimization and textual improvements. Added flow card to set maximum Soc.",  
     "nl": "Code optimalisatie en tekstuele verbeteringen. Flowkaart toegevoegd om maximale SoC in te stellen.",
     "de": "Code-Optimierung und textuelle Verbesserungen. Hinzufügen einer Flow-Karte zum Einstellen des maximalen SoC.",
     "fr": "Optimisation du code et améliorations textuelles. Ajout d'une carte de flux pour définir le SoC maximum."
   }
+}
