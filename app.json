@@ -418,22 +418,22 @@
       {
         "id": "set-power",
         "title": {
-          "en": "Set power",
-          "nl": "Vermogen instellen",
-          "de": "Leistung einstellen",
-          "fr": "Régler la puissance"
+          "en": "Set AC power",
+          "nl": "Stel AC-Vermogen in",
+          "de": "AC-Leistung einstellen",
+          "fr": "Régler la puissance AC"
         },
         "titleFormatted": {
-          "en": "Set power to [[power]] watts",
-          "nl": "Vermogen instellen op [[power]] watt",
-          "de": "Leistung auf [[power]] Watt einstellen",
-          "fr": "Régler la puissance à [[power]] watts"
+          "en": "Set AC power to [[power]] watts",
+          "nl": "Stel AC-vermogen in op [[power]] watt",
+          "de": "AC-Leistung auf [[power]] Watt einstellen",
+          "fr": "Régler la puissance AC à [[power]] watts"
         },
         "hint": {
-          "en": "Set the power of the battery. Positive values discharge the battery, negative values charge the battery.",
-          "nl": "Stel het vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
-          "de": "Stellen Sie die Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
-          "fr": "Régler la puissance de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
+          "en": "Set the AC power of the battery. Positive values discharge the battery, negative values charge the battery.",
+          "nl": "Stel het AC-vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
+          "de": "Stellen Sie die AC-Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
+          "fr": "Régler la puissance AC de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
         },
         "args": [
           {
@@ -444,6 +444,12 @@
           {
             "type": "number",
             "name": "power",
+            "title": {
+              "en": "Power (W)",
+              "nl": "Vermogen (W)",
+              "de": "Leistung (W)",
+              "fr": "Puissance (W)"
+            },
             "placeholder": {
               "en": "800",
               "nl": "800",
@@ -460,7 +466,7 @@
         "id": "reset-meters",
         "title": {
           "en": "Reset energy meters",
-          "nl": "Meterstanden op 0 zetten",
+          "nl": "Zet meterstanden op 0",
           "de": "Energiezähler zurücksetzen",
           "fr": "Réinitialiser les compteurs d'énergie"
         },
@@ -475,22 +481,22 @@
       {
         "id": "set-output-limit",
         "title": {
-          "en": "Set output limit (discharge cap)",
-          "nl": "Ontlaadlimiet instellen",
-          "de": "Ausgangsgrenze einstellen (Entladebegrenzung)",
-          "fr": "Définir la limite de sortie (plafond de décharge)"
+          "en": "Set AC discharge limit",
+          "nl": "Stel AC-ontlaadlimiet in",
+          "de": "AC-Entladebegrenzung einstellen",
+          "fr": "Définir la limite de décharge AC"
         },
         "titleFormatted": {
-          "en": "Cap discharge at [[limit]] W (0 = block discharge)",
-          "nl": "Ontladen begrenzen op [[limit]] W (0 = blokkeer ontladen)",
-          "de": "Entladegrenze einstellen auf [[limit]] W (0 = Entladung blockieren)",
-          "fr": "Limiter la décharge à [[limit]] W (0 = bloquer la décharge)"
+          "en": "Cap discharge at [[limit]] W",
+          "nl": "Begrens ontladen op [[limit]] W",
+          "de": "Entladegrenze einstellen auf [[limit]] W",
+          "fr": "Limiter la décharge à [[limit]] W"
         },
         "hint": {
-          "en": "Atomic write of outputLimit only. Does not touch inputLimit, smartMode or acMode. Use 0 to block discharge while allowing solar/grid charging.",
-          "nl": "Schrijft alleen outputLimit. Raakt inputLimit, smartMode en acMode niet aan. Gebruik 0 om ontladen te blokkeren terwijl zon/grid laden mag.",
-          "de": "Nur outputLimit wird atomar geschrieben. Berührt inputLimit, smartMode oder acMode nicht. Verwenden Sie 0, um die Entladung zu blockieren, während Solarenergie/Grid-Laden erlaubt ist.",
-          "fr": "Écriture atomique de outputLimit uniquement. Ne touche pas inputLimit, smartMode ou acMode. Utilisez 0 pour bloquer la décharge tout en autorisant le chargement solaire/grille."
+          "en": "Set the maximum power for discharge of the battery. Use 0 to block discharge while allowing solar/grid charging.",
+          "nl": "Stel het maximale vermogen voor ontladen van de batterij in. Gebruik 0 om ontladen te blokkeren terwijl opladen via zon/grid is toegestaan.",
+          "de": "Stellen Sie die maximale Leistung für die Entladung der Batterie ein. Verwenden Sie 0, um die Entladung zu blockieren, während das Laden über Solar/Grid erlaubt ist.",
+          "fr": "Définir la puissance maximale pour la décharge de la batterie. Utilisez 0 pour bloquer la décharge tout en permettant la charge solaire/réseau."
         },
         "args": [
           {
@@ -501,6 +507,12 @@
           {
             "type": "number",
             "name": "limit",
+            "title": {
+              "en": "Limit (W)",
+              "nl": "Limiet (W)",
+              "de": "Begrenzung (W)",
+              "fr": "Limite (W)"
+            },
             "placeholder": {
               "en": "0",
               "nl": "0",
@@ -516,22 +528,22 @@
       {
         "id": "set-min-soc",
         "title": {
-          "en": "Set minimum SOC",
-          "nl": "Minimum-SOC instellen",
+          "en": "Set minimum SoC",
+          "nl": "Stel minimale SoC in",
           "de": "Minimum SoC einstellen",
           "fr": "Définir le SoC minimum"
         },
         "titleFormatted": {
-          "en": "Set min SOC to [[percent]]% (Zenki refuses to discharge below)",
-          "nl": "Minimum-SOC op [[percent]]% (Zenki ontlaadt niet dieper)",
-          "de": "Minimum SoC auf [[percent]]% einstellen (Zenki verweigert Entladung unterhalb)",
-          "fr": "Définir le SoC minimum à [[percent]]% (Zenki refuse de décharger en dessous)"
+          "en": "Set minimum SoC to [[percent]]%",
+          "nl": "Stel minimale SoC in op [[percent]]%",
+          "de": "Minimum SoC auf [[percent]]% einstellen",
+          "fr": "Définir le SoC minimum à [[percent]]%"
         },
         "hint": {
-          "en": "Atomic write of minSoc only. Use as alternative discharge-blocker: set min-SOC to current SOC and Zenki refuses to discharge further. Reverts in HA take 'few minutes' (per Zendure-HA #838). Range clamped to 5-50% for battery health.",
-          "nl": "Schrijft alleen minSoc. Alternatief voor blokkade: zet min-SOC op huidige SOC en Zenki ontlaadt niet verder. Revert in HA duurt 'enkele minuten' (per Zendure-HA #838). Range geklemd op 5-50% voor batterijgezondheid.",
-          "de": "Nur minSoc wird atomar geschrieben. Als alternatives Entladeblocker verwenden: Setzen Sie min-SOC auf aktuellen SOC und Zenki verweigert weitere Entladung. Zurücksetzen in HA dauert 'einige Minuten' (gemäß Zendure-HA #838). Bereich auf 5-50% begrenzt für Batteriegesundheit.",
-          "fr": "Écriture atomique de minSoc uniquement. À utiliser comme bloqueur de décharge alternatif : définissez min-SOC sur le SOC actuel et Zenki refuse de décharger davantage. Les retours en arrière dans HA prennent 'quelques minutes' (selon Zendure-HA #838). Plage limitée à 5-50% pour la santé de la batterie."
+          "en": "Use as alternative discharge-blocker: set min-SOC to current SOC and Zenki refuses to discharge further. Reverts in HA take 'few minutes'. Range clamped to 5-50% for battery health.",
+          "nl": "Alternatief voor ontlaadblokkade: zet min-SOC op huidige SOC en Zenki ontlaadt niet verder. Revert in HA duurt 'enkele minuten'. Range geklemd op 5-50% voor batterijgezondheid.",
+          "de": "Als alternatives Entladeblocker verwenden: Setzen Sie min-SOC auf aktuellen SOC und Zenki verweigert weitere Entladung. Zurücksetzen in HA dauert 'einige Minuten'. Bereich auf 5-50% begrenzt für Batteriegesundheit.",
+          "fr": "À utiliser comme bloqueur de décharge alternatif : définissez min-SOC sur le SOC actuel et Zenki refuse de décharger davantage. Les retours en arrière dans HA prennent 'quelques minutes'. Plage limitée à 5-50% pour la santé de la batterie."
         },
         "args": [
           {
@@ -542,6 +554,12 @@
           {
             "type": "number",
             "name": "percent",
+            "title": {
+              "en": "Percentage (%)",
+              "nl": "Percentage (%)",
+              "de": "Prozent (%)",
+              "fr": "Pourcentage (%)"
+            },
             "placeholder": {
               "en": "20",
               "nl": "20",
@@ -555,24 +573,71 @@
         ]
       },
       {
+        "id": "set-max-soc",
+        "title": {
+          "en": "Set maximum SoC",
+          "nl": "Stel maximale SoC in",
+          "de": "Maximum SoC einstellen",
+          "fr": "Définir le SoC maximum"
+        },
+        "titleFormatted": {
+          "en": "Set maximum SoC to [[percent]]%",
+          "nl": "Stel maximale SoC in op [[percent]]%",
+          "de": "Maximum SoC auf [[percent]]% einstellen",
+          "fr": "Définir le SoC maximum à [[percent]]%"
+        },
+        "hint": {
+          "en": "Use as alternative charge-blocker: set max-SOC to current SOC and Zenki refuses to charge further. Reverts in HA take 'few minutes'. Range clamped to 50-100% for battery health.",
+          "nl": "Alternatief voor oplaadblokkade: zet max-SOC op huidige SOC en Zenki laadt niet verder. Revert in HA duurt 'enkele minuten'. Range geklemd op 50-100% voor batterijgezondheid.",
+          "de": "Als alternatives Ladeblocker verwenden: Setzen Sie max-SOC auf aktuellen SOC und Zenki verweigert weitere Ladung. Zurücksetzen in HA dauert 'einige Minuten'. Bereich auf 50-100% begrenzt für Batteriegesundheit.",
+          "fr": "À utiliser comme bloqueur de charge alternatif : définissez max-SOC sur le SOC actuel et Zenki refuse de charger davantage. Les retours en arrière dans HA prennent 'quelques minutes'. Plage limitée à 50-100% pour la santé de la batterie."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zendure"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percentage (%)",
+              "nl": "Percentage (%)",
+              "de": "Prozent (%)",
+              "fr": "Pourcentage (%)"
+            },
+            "placeholder": {
+              "en": "20",
+              "nl": "20",
+              "de": "20",
+              "fr": "20"
+            },
+            "min": 5,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
         "id": "set-pass-mode",
         "title": {
           "en": "Set bypass mode",
-          "nl": "Bypass-modus instellen",
+          "nl": "Stel Bypass-modus in",
           "de": "Bypass-Modus einstellen",
           "fr": "Définir le mode de contournement"
         },
         "titleFormatted": {
           "en": "Set bypass mode to [[mode]]",
-          "nl": "Bypass-modus op [[mode]]",
+          "nl": "Stel bypass-modus in op [[mode]]",
           "de": "Bypass-Modus auf [[mode]]",
           "fr": "Définir le mode de contournement sur [[mode]]"
         },
         "hint": {
-          "en": "Atomic write of passMode. Auto = follow firmware logic, Off = bypass disabled, On = force grid-passthrough (e.g. during low SOC or storm).",
-          "nl": "Schrijft alleen passMode. Auto = firmware bepaalt, Uit = bypass uit, Aan = grid-passthrough forceren (bv. bij lage SOC of onweer).",
-          "de": "Nur passMode wird atomar geschrieben. Auto = Firmware-Logik folgen, Aus = Bypass deaktiviert, Ein = Grid-Passthrough erzwingen (z.B. bei niedrigem SOC oder Sturm).",
-          "fr": "Écriture atomique de passMode. Auto = suivre la logique du firmware, Off = contournement désactivé, On = forcer le passage en réseau (par ex. pendant un faible SoC ou une tempête)."
+          "en": "Auto = follow firmware logic, Off = bypass disabled, On = force grid-passthrough (e.g. during low SOC or storm).",
+          "nl": "Auto = firmware bepaalt, Uit = bypass uit, Aan = grid-passthrough forceren (bv. bij lage SOC of onweer).",
+          "de": "Auto = Firmware-Logik folgen, Aus = Bypass deaktiviert, Ein = Grid-Passthrough erzwingen (z.B. bei niedrigem SOC oder Sturm).",
+          "fr": "Auto = suivre la logique du firmware, Off = contournement désactivé, On = forcer le passage en réseau (par ex. pendant un faible SoC ou une tempête)."
         },
         "args": [
           {
@@ -583,6 +648,12 @@
           {
             "type": "dropdown",
             "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode"
+            },
             "values": [
               {
                 "id": "0",
@@ -619,21 +690,21 @@
         "id": "set-grid-reverse",
         "title": {
           "en": "Set grid export mode",
-          "nl": "Netinjectie-modus instellen",
+          "nl": "Stel Netinjectie-modus in",
           "de": "Netzeinspeisungsmodus einstellen",
           "fr": "Définir le mode d'exportation du réseau"
         },
         "titleFormatted": {
           "en": "Set grid export to [[mode]]",
-          "nl": "Netinjectie op [[mode]]",
+          "nl": "Stel netinjectie in op [[mode]]",
           "de": "Netzeinspeisung auf [[mode]]",
           "fr": "Définir l'exportation du réseau sur [[mode]]"
         },
         "hint": {
-          "en": "Atomic write of gridReverse. Disabled = no export, Allow = export enabled, Forbidden = firmware blocks export. Useful for negative-price tariffs (Tibber) where you want to stop exporting temporarily.",
-          "nl": "Schrijft alleen gridReverse. Uit = geen netinjectie, Toestaan = injectie aan, Verboden = firmware blokkeert injectie. Handig voor negatieve prijzen (Tibber) als je tijdelijk niet wil terugleveren.",
-          "de": "Nur gridReverse wird atomar geschrieben. Deaktiviert = keine Einspeisung, Erlaubt = Einspeisung aktiviert, Verboten = Firmware blockiert Einspeisung. Nützlich für negative Preistarife (Tibber), bei denen du temporär keine Einspeisung wünschst.",
-          "fr": "Écriture atomique de gridReverse. Désactivé = pas d'exportation, Autorisé = exportation activée, Interdit = le firmware bloque l'exportation. Utile pour les tarifs à prix négatif (Tibber) lorsque tu veux arrêter temporairement l'exportation."
+          "en": "Disabled = no export, Allow = export enabled, Forbidden = firmware blocks export. Useful for negative-price tariffs (Tibber) where you want to stop exporting temporarily.",
+          "nl": "Uit = geen netinjectie, Toestaan = injectie aan, Verboden = firmware blokkeert injectie. Handig voor negatieve prijzen (Tibber) als je tijdelijk niet wil terugleveren.",
+          "de": "Deaktiviert = keine Einspeisung, Erlaubt = Einspeisung aktiviert, Verboten = Firmware blockiert Einspeisung. Nützlich für negative Preistarife (Tibber), bei denen du temporär keine Einspeisung wünschst.",
+          "fr": "Désactivé = pas d'exportation, Autorisé = exportation activée, Interdit = le firmware bloque l'exportation. Utile pour les tarifs à prix négatif (Tibber) lorsque tu veux arrêter temporairement l'exportation."
         },
         "args": [
           {
@@ -644,6 +715,12 @@
           {
             "type": "dropdown",
             "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode"
+            },
             "values": [
               {
                 "id": "0",
@@ -679,14 +756,14 @@
       {
         "id": "set-zenki-charge",
         "title": {
-          "en": "ZENKI maximum charge power",
-          "nl": "ZENKI maximaal laadvermogen",
+          "en": "Set ZENKI maximum charge power",
+          "nl": "Stel ZENKI maximaal laadvermogen in",
           "de": "ZENKI maximale Ladeleistung",
           "fr": "Puissance de charge maximale ZENKI"
         },
         "titleFormatted": {
           "en": "Set ZENKI maximum charge power to [[limit]] W",
-          "nl": "ZENKI maximaal laadvermogen instellen op [[limit]] W",
+          "nl": "Stel ZENKI maximaal laadvermogen in op [[limit]] W",
           "de": "ZENKI maximale Ladeleistung auf [[limit]] W einstellen",
           "fr": "Régler la puissance de charge maximale ZENKI à [[limit]] W"
         },
@@ -705,6 +782,12 @@
           {
             "type": "number",
             "name": "limit",
+            "title": {
+              "en": "Limit (W)",
+              "nl": "Limiet (W)",
+              "de": "Begrenzung (W)",
+              "fr": "Limite (W)"
+            },
             "placeholder": {
               "en": "1500",
               "nl": "1500",
@@ -720,14 +803,14 @@
       {
         "id": "set-zenki-discharge",
         "title": {
-          "en": "ZENKI maximum discharge power",
-          "nl": "ZENKI maximaal ontlaadvermogen",
-          "de": "ZENKI maximale Entladeleistung",
-          "fr": "Puissance de décharge maximale ZENKI"
+          "en": "Set ZENKI maximum discharge power",
+          "nl": "Stel ZENKI maximaal ontlaadvermogen in",
+          "de": "ZENKI maximale Entladeleistung einstellen",
+          "fr": "Régler la puissance de décharge maximale ZENKI"
         },
         "titleFormatted": {
           "en": "Set ZENKI maximum discharge power to [[limit]] W",
-          "nl": "ZENKI maximaal ontlaadvermogen instellen op [[limit]] W",
+          "nl": "Stel ZENKI maximaal ontlaadvermogen in op [[limit]] W",
           "de": "ZENKI maximale Entladeleistung auf [[limit]] W einstellen",
           "fr": "Régler la puissance de décharge maximale ZENKI à [[limit]] W"
         },
@@ -746,6 +829,12 @@
           {
             "type": "number",
             "name": "limit",
+            "title": {
+              "en": "Limit (W)",
+              "nl": "Limiet (W)",
+              "de": "Begrenzung (W)",
+              "fr": "Limite (W)"
+            },
             "placeholder": {
               "en": "1500",
               "nl": "1500",
@@ -762,13 +851,13 @@
         "id": "monitor-zenki-charge",
         "title": {
           "en": "Monitor ZENKI charge limit",
-          "nl": "ZENKI laadlimiet bewaken",
+          "nl": "Bewaak ZENKI laadlimiet",
           "de": "ZENKI-Ladegrenze überwachen",
           "fr": "Surveiller la limite de charge ZENKI"
         },
         "titleFormatted": {
           "en": "Set ZENKI charge limit monitoring [[mode]]",
-          "nl": "ZENKI laadlimiet bewaking [[mode]]",
+          "nl": "Zet ZENKI laadlimiet bewaking [[mode]]",
           "de": "ZENKI-Ladegrenzen-Überwachung [[mode]]",
           "fr": "Surveillance de la limite de charge ZENKI [[mode]]"
         },
@@ -787,6 +876,12 @@
           {
             "type": "dropdown",
             "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode"
+            },
             "values": [
               {
                 "id": "on",
@@ -814,13 +909,13 @@
         "id": "monitor-zenki-discharge",
         "title": {
           "en": "Monitor ZENKI discharge limit",
-          "nl": "ZENKI ontlaadlimiet bewaken",
+          "nl": "Bewaak ZENKI ontlaadlimiet",
           "de": "ZENKI-Entladegrenze überwachen",
           "fr": "Surveiller la limite de décharge ZENKI"
         },
         "titleFormatted": {
           "en": "Set ZENKI discharge limit monitoring [[mode]]",
-          "nl": "ZENKI ontlaadlimiet bewaking [[mode]]",
+          "nl": "Zet ZENKI ontlaadlimiet bewaking [[mode]]",
           "de": "ZENKI-Entladegrenzen-Überwachung [[mode]]",
           "fr": "Surveillance de la limite de décharge ZENKI [[mode]]"
         },
@@ -839,6 +934,12 @@
           {
             "type": "dropdown",
             "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode"
+            },
             "values": [
               {
                 "id": "on",

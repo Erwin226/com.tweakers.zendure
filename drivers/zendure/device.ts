@@ -76,6 +76,7 @@ class ZendureDevice extends Homey.Device {
     gridOffPower?: number;
     electricLevel?: number;
     minSoc?: number;
+    socSet?: number;
     hyperTmp?: number;
     passMode?: number;
     gridReverse?: number;
@@ -261,6 +262,23 @@ class ZendureDevice extends Homey.Device {
       await this.sendRequest({ minSoc: rawValue });
     } catch (error) {
       this.error('Error setting minSoc:', error);
+      throw error;
+    }
+  }
+
+  async setMaxSoc(rawPercent: number) {
+    if (!Number.isFinite(rawPercent)) {
+      throw new Error('Invalid maximum SOC');
+    }
+
+    const percent = Math.max(70, Math.min(100, Math.round(rawPercent)));
+    const rawValue = percent * 10;
+    this.log(`Setting maxSoc to: ${percent}% (raw=${rawValue})`);
+
+    try {
+      await this.sendRequest({ socSet: rawValue });
+    } catch (error) {
+      this.error('Error setting maxSoc:', error);
       throw error;
     }
   }
