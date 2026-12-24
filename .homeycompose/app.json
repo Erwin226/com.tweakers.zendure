@@ -1,11 +1,12 @@
 {
   "id": "com.tweakers.zendure",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "compatibility": ">=12.4.0",
-  "sdk": 3,
   "platforms": [
     "local"
   ],
+  "sdk": 3,
+  "brandColor": "#009F7F",
   "name": {
     "en": "Zendure Local",
     "nl": "Zendure Local",
@@ -18,10 +19,14 @@
     "de": "Ihre Batterie, Ihre Regeln",
     "fr": "Votre batterie, vos règles"
   },
+  "tags": { "en": ["battery", "energy", "power", "charger", "zenki", "solarflow", "Zendure"],
+    "nl": ["batterij", "energie", "stroom", "lader", "zenki", "solarflow", "Zendure"],
+    "de": ["Batterie", "Energie", "Strom", "Ladegerät", "zenki", "solarflow", "Zendure"],
+    "fr": ["batterie", "énergie", "puissance", "chargeur", "zenki", "solarflow", "Zendure"]
+  },
   "category": [
     "energy"
   ],
-  "brandColor": "#009F7F",
   "permissions": [],
   "images": {
     "small": "/assets/images/small.png",
@@ -32,5 +37,10 @@
     "name": "Erwin"
   },
   "source": "https://github.com/Erwin226/com.tweakers.zendure",
-  "support": "https://gathering.tweakers.net/forum/list_messages/2306860"
+  "support": "https://gathering.tweakers.net/forum/list_messages/2306860",
+  "homepage": "https://community.homey.app/t/app-pro-zendure-local-100-local-control-for-zendure-solarflow/163978"
+  "bugs": {
+    "url": "https://community.homey.app/t/app-pro-zendure-local-100-local-control-for-zendure-solarflow/163978"
+    },
+  "homeyCommunityTopicId": 163978
 }
