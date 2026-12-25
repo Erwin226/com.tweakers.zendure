@@ -142,5 +142,11 @@
     "nl": "Code optimalisatie en tekstuele verbeteringen. Flowkaart toegevoegd om maximale SoC in te stellen.",
     "de": "Code-Optimierung und textuelle Verbesserungen. Hinzufügen einer Flow-Karte zum Einstellen des maximalen SoC.",
     "fr": "Optimisation du code et améliorations textuelles. Ajout d'une carte de flux pour définir le SoC maximum."
+  },
+  "1.1.4": {
+    "en": "Added new (Condition) flow cards. Moved pass_mode and grid_reverse capabilities to sensors.",
+    "nl": "Nieuwe (Condition) flowkaarten toegevoegd. pass_mode en grid_reverse capabilities verplaatst naar sensors.",
+    "de": "Neue (Bedingungs-)Flow-Karten hinzugefügt. pass_mode und grid_reverse Funktionen auf Sensor.",
+    "fr": "Ajout de nouvelles cartes de flux (Condition). Déplacement des fonctionnalités pass_mode et grid_reverse vers le type capteur."
   }
 }

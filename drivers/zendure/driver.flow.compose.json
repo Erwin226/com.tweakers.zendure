@@ -491,5 +491,134 @@
         }
       ]
     }
+  ],
+  "conditions": [
+    {
+      "id": "soc-above",
+      "title": {
+        "en": "SoC !{{is|isn't}} above a percentage",
+        "nl": "SoC !{{is|is niet}} hoger dan een percentage",
+        "de": "SoC !{{liegt|liegt nicht}} über einem Prozentsatz",
+        "fr": "Le SoC !{{est|n'est pas}} supérieur à un pourcentage"
+      },
+      "titleFormatted": {
+        "en": "SoC !{{is|isn't}} above [[percent]]%",
+        "nl": "SoC !{{is|is niet}} hoger dan [[percent]]%",
+        "de": "SoC !{{liegt|liegt nicht}} über [[percent]]%",
+        "fr": "Le SoC !{{est|n'est pas}} supérieur à [[percent]]%"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "percent",
+          "title": {
+            "en": "Percentage (%)",
+            "nl": "Percentage (%)",
+            "de": "Prozent (%)",
+            "fr": "Pourcentage (%)"
+          },
+          "placeholder": {
+            "en": "50",
+            "nl": "50",
+            "de": "50",
+            "fr": "50"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "soc-below",
+      "title": {
+        "en": "SoC !{{is|isn't}} below a percentage",
+        "nl": "SoC !{{is|is niet}} lager dan een percentage",
+        "de": "SoC !{{liegt|liegt nicht}} unter einem Prozentsatz",
+        "fr": "Le SoC !{{est|n'est pas}} inférieur à un pourcentage"
+      },
+      "titleFormatted": {
+        "en": "SoC !{{is|isn't}} below [[percent]]%",
+        "nl": "SoC !{{is|is niet}} lager dan [[percent]]%",
+        "de": "SoC !{{liegt|liegt nicht}} unter [[percent]]%",
+        "fr": "Le SoC !{{est|n'est pas}} inférieur à [[percent]]%"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "percent",
+          "title": {
+            "en": "Percentage (%)",
+            "nl": "Percentage (%)",
+            "de": "Prozent (%)",
+            "fr": "Pourcentage (%)"
+          },
+          "placeholder": {
+            "en": "50",
+            "nl": "50",
+            "de": "50",
+            "fr": "50"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "soc-between",
+      "title": {
+        "en": "SoC !{{is|isn't}} between two percentages",
+        "nl": "SoC !{{ligt|ligt niet}} tussen twee percentages",
+        "de": "SoC !{{liegt|liegt nicht}} zwischen zwei Prozentsätzen",
+        "fr": "Le SoC !{{est|n'est pas}} compris entre deux pourcentages"
+      },
+      "titleFormatted": {
+        "en": "SoC !{{is|isn't}} between [[minimum]]% and [[maximum]]%",
+        "nl": "SoC !{{ligt|ligt niet}} tussen [[minimum]]% en [[maximum]]%",
+        "de": "SoC !{{liegt|liegt nicht}} zwischen [[minimum]]% und [[maximum]]%",
+        "fr": "Le SoC !{{est|n'est pas}} compris entre [[minimum]]% et [[maximum]]%"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "minimum",
+          "title": {
+            "en": "Minimum percentage (%)",
+            "nl": "Minimumpercentage (%)",
+            "de": "Mindestprozentsatz (%)",
+            "fr": "Pourcentage minimum (%)"
+          },
+          "placeholder": {
+            "en": "20",
+            "nl": "20",
+            "de": "20",
+            "fr": "20"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "number",
+          "name": "maximum",
+          "title": {
+            "en": "Maximum percentage (%)",
+            "nl": "Maximumpercentage (%)",
+            "de": "Höchstprozentsatz (%)",
+            "fr": "Pourcentage maximum (%)"
+          },
+          "placeholder": {
+            "en": "80",
+            "nl": "80",
+            "de": "80",
+            "fr": "80"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    }
   ]
 }

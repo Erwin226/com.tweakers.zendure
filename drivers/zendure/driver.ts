@@ -42,6 +42,17 @@ type MonitorZenkiArgs = {
   mode: string;
 };
 
+type CheckSocArgs = {
+  device: ZendureDevice;
+  percent: number;
+};
+
+type CheckSocBetweenArgs = {
+  device: ZendureDevice;
+  minimum: number;
+  maximum: number;
+};
+
 module.exports = class MyDriver extends Homey.Driver {
   private manualCandidates: any[] = [];
 
@@ -115,6 +126,35 @@ module.exports = class MyDriver extends Homey.Driver {
       .registerRunListener(async ({ device, mode }: SetGridReverseArgs) => {
         await device.setGridReverse(Number(mode));
         return true;
+      });
+
+    this.homey.flow.getConditionCard('soc-above')
+      .registerRunListener(({ device, percent }: CheckSocArgs) => {
+        const soc = device.getCapabilityValue('measure_battery');
+        return typeof soc === 'number'
+          && Number.isFinite(soc)
+          && Number.isFinite(percent)
+          && soc > percent;
+      });
+
+    this.homey.flow.getConditionCard('soc-below')
+      .registerRunListener(({ device, percent }: CheckSocArgs) => {
+        const soc = device.getCapabilityValue('measure_battery');
+        return typeof soc === 'number'
+          && Number.isFinite(soc)
+          && Number.isFinite(percent)
+          && soc < percent;
+      });
+
+    this.homey.flow.getConditionCard('soc-between')
+      .registerRunListener(({ device, minimum, maximum }: CheckSocBetweenArgs) => {
+        const soc = device.getCapabilityValue('measure_battery');
+        return typeof soc === 'number'
+          && Number.isFinite(soc)
+          && Number.isFinite(minimum)
+          && Number.isFinite(maximum)
+          && soc >= Math.min(minimum, maximum)
+          && soc <= Math.max(minimum, maximum);
       });
   }
 

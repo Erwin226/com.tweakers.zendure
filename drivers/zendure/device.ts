@@ -144,17 +144,18 @@ class ZendureDevice extends Homey.Device {
     if (!this.hasCapability('measure_power.offgrid')) {
       await this.addCapability('measure_power.offgrid');
     }
-    if (!this.hasCapability('pass_mode')) {
-      await this.addCapability('pass_mode');
-    }
-    if (!this.hasCapability('grid_reverse')) {
-      await this.addCapability('grid_reverse');
-    }
 
     for (const capability of ['battery_state', 'daily_cycles', 'measure_temperature.battery']) {
       if (!this.hasCapability(capability)) {
         await this.addCapability(capability);
       }
+    }
+
+    if (!this.hasCapability('pass_mode')) {
+      await this.addCapability('pass_mode');
+    }
+    if (!this.hasCapability('grid_reverse')) {
+      await this.addCapability('grid_reverse');
     }
 
     // Load persistent meter values from storage

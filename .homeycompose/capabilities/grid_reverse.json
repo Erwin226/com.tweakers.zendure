@@ -26,7 +26,7 @@
       "fr": "Interdit"
       } }
   ],
-  "uiComponent": "picker",
+  "uiComponent": "sensor",
   "getable": true,
   "setable": false,
   "insights": false
