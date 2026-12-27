@@ -7,6 +7,16 @@ type SetPowerArgs = {
   power: number;
 };
 
+type SetChargePowerArgs = {
+  device: ZendureDevice;
+  power: number;
+};
+
+type SetDischargePowerArgs = {
+  device: ZendureDevice;
+  power: number;
+};
+
 type SetOutputLimitArgs = {
   device: ZendureDevice;
   limit: number;
@@ -25,6 +35,11 @@ type SetMaxSocArgs = {
 type SetPassModeArgs = {
   device: ZendureDevice;
   mode: string;
+};
+
+type SetOffGridPortArgs = {
+  device: ZendureDevice;
+  state: string;
 };
 
 type SetGridReverseArgs = {
@@ -92,6 +107,24 @@ module.exports = class MyDriver extends Homey.Driver {
         return true;
       });
 
+    this.homey.flow.getActionCard('set-charge-power')
+      .registerRunListener(async ({ device, power }: SetChargePowerArgs) => {
+        if (!Number.isFinite(power) || power < 0) {
+          throw new Error('Charging power must be 0 or higher');
+        }
+        await device.setPower(-power);
+        return true;
+      });
+
+    this.homey.flow.getActionCard('set-discharge-power')
+      .registerRunListener(async ({ device, power }: SetDischargePowerArgs) => {
+        if (!Number.isFinite(power) || power < 0) {
+          throw new Error('Discharge power must be 0 or higher');
+        }
+        await device.setPower(power);
+        return true;
+      });
+
     this.homey.flow.getActionCard('reset-meters')
       .registerRunListener(async ({ device }: { device: ZendureDevice }) => {
         await device.resetMeters();
@@ -119,6 +152,12 @@ module.exports = class MyDriver extends Homey.Driver {
     this.homey.flow.getActionCard('set-pass-mode')
       .registerRunListener(async ({ device, mode }: SetPassModeArgs) => {
         await device.setPassMode(Number(mode));
+        return true;
+      });
+
+    this.homey.flow.getActionCard('set-off-grid-port')
+      .registerRunListener(async ({ device, state }: SetOffGridPortArgs) => {
+        await device.setOffGridPort(Number(state));
         return true;
       });
 

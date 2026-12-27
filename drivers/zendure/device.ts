@@ -74,6 +74,7 @@ class ZendureDevice extends Homey.Device {
     gridInputPower?: number;
     solarInputPower?: number;
     gridOffPower?: number;
+    gridOffMode?: number;
     electricLevel?: number;
     minSoc?: number;
     socSet?: number;
@@ -81,6 +82,8 @@ class ZendureDevice extends Homey.Device {
     passMode?: number;
     gridReverse?: number;
   } = {};
+  private syncingOffGridSetting = false;
+  private syncingSocSettings = false;
 
   onDiscoveryResult(discoveryResult: DiscoveryResultMDNSSD) {
     this.log(`Discovery result: ${JSON.stringify(this.getData().id)} ${JSON.stringify(discoveryResult)}`);
@@ -300,6 +303,25 @@ class ZendureDevice extends Homey.Device {
     }
   }
 
+  async setOffGridPort(rawState: number) {
+    if (!Number.isFinite(rawState)) {
+      throw new Error('Invalid off-grid port state');
+    }
+
+    const state = Math.round(rawState);
+    if (state !== 0 && state !== 1 && state !== 2) {
+      throw new Error('Off-grid port state must be 0 (On), 1 (Eco), or 2 (Off)');
+    }
+    this.log(`Setting gridOffMode to: ${state}`);
+
+    try {
+      await this.sendRequest({ gridOffMode: state });
+    } catch (error) {
+      this.error('Error setting gridOffMode:', error);
+      throw error;
+    }
+  }
+
   async setGridReverse(rawMode: number) {
     if (!Number.isFinite(rawMode)) {
       throw new Error('Invalid grid export mode');
@@ -449,8 +471,10 @@ class ZendureDevice extends Homey.Device {
         gridInputPower,
         solarInputPower,
         gridOffPower,
+        gridOffMode,
         electricLevel,
         minSoc,
+        socSet,
         hyperTmp,
         smartMode,
         outputLimit,
@@ -469,8 +493,10 @@ class ZendureDevice extends Homey.Device {
         gridInputPower,
         solarInputPower,
         gridOffPower,
+        gridOffMode,
         electricLevel,
-        minSoc: minSoc / 10,
+        minSoc: typeof minSoc === 'number' && Number.isFinite(minSoc) ? minSoc / 10 : undefined,
+        socSet: typeof socSet === 'number' && Number.isFinite(socSet) ? socSet / 10 : undefined,
         hyperTmp: (hyperTmp - 2731) / 10,
         passMode,
         gridReverse,
@@ -517,7 +543,7 @@ class ZendureDevice extends Homey.Device {
 
       this.lastSmartMode = smartMode;
 
-      this.processCurrentValues();
+      await this.processCurrentValues();
 
       const powerPerHour = (this.currentValues.outputPackPower || 0) - (this.currentValues.packInputPower || 0);
       if (this.lastPowerMeter && this.lastPowerMeterValue !== undefined) {
@@ -817,7 +843,7 @@ class ZendureDevice extends Homey.Device {
     ).catch(this.error.bind(this));
   }
 
-  private processCurrentValues() {
+  private async processCurrentValues() {
     if (this.currentValues.outputHomePower !== undefined && this.currentValues.gridInputPower !== undefined && this.currentValues.electricLevel !== undefined && this.currentValues.minSoc !== undefined && this.currentValues.hyperTmp !== undefined)  {
       this.log(`Power: home=${this.currentValues.outputHomePower} packIn=${this.currentValues.packInputPower} packOut=${this.currentValues.outputPackPower} grid=${this.currentValues.gridInputPower} soc=${this.currentValues.electricLevel} minSoc=${this.currentValues.minSoc}`);
       this.setCapabilityValue('measure_power', this.currentValues.gridInputPower || -this.currentValues.outputHomePower)
@@ -829,6 +855,53 @@ class ZendureDevice extends Homey.Device {
       this.setCapabilityValue('pass_mode', String(this.currentValues.passMode ?? 0)).catch(this.error.bind(this));
       this.setCapabilityValue('grid_reverse', String(this.currentValues.gridReverse ?? 0)).catch(this.error.bind(this));
       this.setCapabilityValue('measure_temperature', this.currentValues.hyperTmp);
+
+      const reportedMode = Number(this.currentValues.gridOffMode);
+      if (this.currentValues.gridOffMode !== undefined
+        && Number.isInteger(reportedMode)
+        && reportedMode >= 0
+        && reportedMode <= 2) {
+        const settingValue = String(this.getSetting('off_grid_port_state') ?? '0');
+        const reportedValue = String(reportedMode);
+        if (settingValue !== reportedValue) {
+          this.syncingOffGridSetting = true;
+          try {
+            await this.setSettings({ off_grid_port_state: reportedValue });
+          } catch (error) {
+            this.error('Error syncing off-grid port setting:', error);
+          } finally {
+            this.syncingOffGridSetting = false;
+          }
+        }
+      }
+
+      const socSettings: { minimum_soc_percentage?: number; maximum_soc_percentage?: number } = {};
+      const reportedMinSoc = Number(this.currentValues.minSoc);
+      if (this.currentValues.minSoc !== undefined
+        && Number.isInteger(reportedMinSoc)
+        && reportedMinSoc >= 5
+        && reportedMinSoc <= 50
+        && Number(this.getSetting('minimum_soc_percentage')) !== reportedMinSoc) {
+        socSettings.minimum_soc_percentage = reportedMinSoc;
+      }
+      const reportedMaxSoc = Number(this.currentValues.socSet);
+      if (this.currentValues.socSet !== undefined
+        && Number.isInteger(reportedMaxSoc)
+        && reportedMaxSoc >= 70
+        && reportedMaxSoc <= 100
+        && Number(this.getSetting('maximum_soc_percentage')) !== reportedMaxSoc) {
+        socSettings.maximum_soc_percentage = reportedMaxSoc;
+      }
+      if (Object.keys(socSettings).length > 0) {
+        this.syncingSocSettings = true;
+        try {
+          await this.setSettings(socSettings);
+        } catch (error) {
+          this.error('Error syncing SoC settings:', error);
+        } finally {
+          this.syncingSocSettings = false;
+        }
+      }
 
       if (this.getMinSocCorrectionEnabled()) {
         const minSoc = this.currentValues.minSoc;
@@ -897,6 +970,42 @@ class ZendureDevice extends Homey.Device {
         updatedPollingIntervalSeconds = interval;
       } else {
         updatedZenkiCorrectionIntervalSeconds = interval;
+      }
+    }
+
+    if (changedKeys.includes('minimum_soc_percentage')) {
+      if (!this.syncingSocSettings) {
+        const percentage = newSettings.minimum_soc_percentage;
+        if (typeof percentage !== 'number'
+          || !Number.isInteger(percentage)
+          || percentage < 5
+          || percentage > 50) {
+          throw new Error('Minimum SoC must be an integer between 5% and 50%');
+        }
+        await this.setMinSoc(percentage);
+      }
+    }
+
+    if (changedKeys.includes('maximum_soc_percentage')) {
+      if (!this.syncingSocSettings) {
+        const percentage = newSettings.maximum_soc_percentage;
+        if (typeof percentage !== 'number'
+          || !Number.isInteger(percentage)
+          || percentage < 70
+          || percentage > 100) {
+          throw new Error('Maximum SoC must be an integer between 70% and 100%');
+        }
+        await this.setMaxSoc(percentage);
+      }
+    }
+
+    if (changedKeys.includes('off_grid_port_state')) {
+      if (!this.syncingOffGridSetting) {
+        const state = Number(newSettings.off_grid_port_state);
+        if (!Number.isInteger(state) || state < 0 || state > 2) {
+          throw new Error('Off-grid port state must be On, Eco, or Off');
+        }
+        await this.setOffGridPort(state);
       }
     }
 

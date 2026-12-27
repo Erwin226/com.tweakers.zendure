@@ -3,22 +3,22 @@
     {
       "id": "set-power",
       "title": {
-        "en": "Set AC power",
-        "nl": "Stel AC-Vermogen in",  
-        "de": "AC-Leistung einstellen",
-        "fr": "Régler la puissance AC"
+        "en": "Set power",
+        "nl": "Stel vermogen in",  
+        "de": "Leistung einstellen",
+        "fr": "Régler la puissance"
       },
       "titleFormatted": {
-        "en": "Set AC power to [[power]] watts",
-        "nl": "Stel AC-vermogen in op [[power]] watt",
-        "de": "AC-Leistung auf [[power]] Watt einstellen",
-        "fr": "Régler la puissance AC à [[power]] watts"
+        "en": "Set power to [[power]] watts",
+        "nl": "Stel vermogen in op [[power]] watt",
+        "de": "Leistung auf [[power]] Watt einstellen",
+        "fr": "Régler la puissance à [[power]] watts"
       },
       "hint": {
-        "en": "Set the AC power of the battery. Positive values discharge the battery, negative values charge the battery.",
-        "nl": "Stel het AC-vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
-        "de": "Stellen Sie die AC-Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
-        "fr": "Régler la puissance AC de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
+        "en": "Set the power of the battery. Positive values discharge the battery, negative values charge the battery.",
+        "nl": "Stel het vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
+        "de": "Stellen Sie die Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
+        "fr": "Régler la puissance de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
       },
       "args": [
         {
@@ -50,6 +50,90 @@
         "de": "Energiezähler zurücksetzen",
         "fr": "Réinitialiser les compteurs d'énergie"
       }
+    },
+    {
+      "id": "set-charge-power",
+      "title": {
+        "en": "Set charging power",
+        "nl": "Stel laadvermogen in",
+        "de": "Ladeleistung einstellen",
+        "fr": "Régler la puissance de charge"
+      },
+      "titleFormatted": {
+        "en": "Set charging power to [[power]] W",
+        "nl": "Stel laadvermogen in op [[power]] W",
+        "de": "Ladeleistung auf [[power]] W einstellen",
+        "fr": "Régler la puissance de charge à [[power]] W"
+      },
+      "hint": {
+        "en": "Set the battery charging power. The value must be 0 or higher.",
+        "nl": "Stel het laadvermogen van de batterij in. De waarde moet 0 of hoger zijn.",
+        "de": "Stellen Sie die Ladeleistung der Batterie ein. Der Wert muss 0 oder höher sein.",
+        "fr": "Réglez la puissance de charge de la batterie. La valeur doit être supérieure ou égale à 0."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "power",
+          "title": {
+            "en": "Charging power (W)",
+            "nl": "Laadvermogen (W)",
+            "de": "Ladeleistung (W)",
+            "fr": "Puissance de charge (W)"
+          },
+          "placeholder": {
+            "en": "800",
+            "nl": "800",
+            "de": "800",
+            "fr": "800"
+          },
+          "min": 0,
+          "max": 4000,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set-discharge-power",
+      "title": {
+        "en": "Set discharge power",
+        "nl": "Stel ontlaadvermogen in",
+        "de": "Entladeleistung einstellen",
+        "fr": "Régler la puissance de décharge"
+      },
+      "titleFormatted": {
+        "en": "Set discharge power to [[power]] W",
+        "nl": "Stel ontlaadvermogen in op [[power]] W",
+        "de": "Entladeleistung auf [[power]] W einstellen",
+        "fr": "Régler la puissance de décharge à [[power]] W"
+      },
+      "hint": {
+        "en": "Set the battery discharge power. The value must be 0 or higher.",
+        "nl": "Stel het ontlaadvermogen van de batterij in. De waarde moet 0 of hoger zijn.",
+        "de": "Stellen Sie die Entladeleistung der Batterie ein. Der Wert muss 0 oder höher sein.",
+        "fr": "Réglez la puissance de décharge de la batterie. La valeur doit être supérieure ou égale à 0."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "power",
+          "title": {
+            "en": "Discharge power (W)",
+            "nl": "Ontlaadvermogen (W)",
+            "de": "Entladeleistung (W)",
+            "fr": "Puissance de décharge (W)"
+          },
+          "placeholder": {
+            "en": "800",
+            "nl": "800",
+            "de": "800",
+            "fr": "800"
+          },
+          "min": 0,
+          "max": 4000,
+          "step": 1
+        }
+      ]
     },
     {
       "id": "set-output-limit",
@@ -235,6 +319,68 @@
                 "fr": "On"
               }
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set-off-grid-port",
+      "title": {
+        "en": "Set off-grid port",
+        "nl": "Stel off-grid poort in",
+        "de": "Off-Grid-Anschluss einstellen",
+        "fr": "Définir le port off-grid"
+      },
+      "titleFormatted": {
+        "en": "Set off-grid port to [[state]]",
+        "nl": "Stel off-grid poort in op [[state]]",
+        "de": "Off-Grid-Anschluss auf [[state]] setzen",
+        "fr": "Définir le port off-grid sur [[state]]"
+      },
+      "hint": {
+        "en": "Set the state of the off-grid port. Eco: Auto off after 2 hours without load. On: Always on. Off: Always off.",
+        "nl": "Stel de status van de off-grid poort in. Eco: Automatisch uit na 2 uur zonder belasting. Aan: Altijd aan. Uit: Altijd uit.",
+        "de": "Stellen Sie den Status des Off-Grid-Anschlusses ein. Eco: Automatisch aus nach 2 Stunden ohne Last. On: Immer an. Off: Immer aus.",
+        "fr": "Définir l'état du port off-grid. Eco: Désactivé automatiquement après 2 heures sans charge. On: Toujours activé. Off: Toujours désactivé."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "nl": "Status",
+            "de": "Status",
+            "fr": "État"
+          },
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "On"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "Eco",
+                "nl": "Eco",
+                "de": "Eco",
+                "fr": "Eco"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "Off",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Off"
+              }
+            }            
           ]
         }
       ]

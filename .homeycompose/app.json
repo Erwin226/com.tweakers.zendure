@@ -1,6 +1,6 @@
 {
   "id": "com.tweakers.zendure",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "compatibility": ">=12.4.0",
   "platforms": [
     "local"
@@ -14,10 +14,10 @@
     "fr": "Zendure Local"
   },
   "description": {
-    "en": "Your battery, your rules",
-    "nl": "Jouw batterij, jouw regels",
-    "de": "Ihre Batterie, Ihre Regeln",
-    "fr": "Votre batterie, vos règles"
+    "en": "Your battery, your rules | 100% Locally and open source",
+    "nl": "Jouw batterij, jouw regels | 100% Lokaal en open source",
+    "de": "Ihre Batterie, Ihre Regeln | 100% Lokal und Open Source",
+    "fr": "Votre batterie, vos règles | 100% Local et open source"
   },
   "tags": { "en": ["battery", "energy", "power", "charger", "zenki", "solarflow", "Zendure"],
     "nl": ["batterij", "energie", "stroom", "lader", "zenki", "solarflow", "Zendure"],

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tweakers.zendure",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "compatibility": ">=12.4.0",
   "platforms": [
     "local"
@@ -15,10 +15,10 @@
     "fr": "Zendure Local"
   },
   "description": {
-    "en": "Your battery, your rules",
-    "nl": "Jouw batterij, jouw regels",
-    "de": "Ihre Batterie, Ihre Regeln",
-    "fr": "Votre batterie, vos règles"
+    "en": "Your battery, your rules | 100% Locally and open source",
+    "nl": "Jouw batterij, jouw regels | 100% Lokaal en open source",
+    "de": "Ihre Batterie, Ihre Regeln | 100% Lokal und Open Source",
+    "fr": "Votre batterie, vos règles | 100% Local et open source"
   },
   "tags": {
     "en": [
@@ -310,10 +310,10 @@
         {
           "type": "group",
           "label": {
-            "en": "Battery",
-            "nl": "Batterij",
-            "de": "Batterie",
-            "fr": "Batterie"
+            "en": "General",
+            "nl": "Algemeen",
+            "de": "Allgemein",
+            "fr": "Général"
           },
           "children": [
             {
@@ -343,6 +343,69 @@
                 "fr": "Entrez l'adresse IP de la batterie."
               },
               "value": ""
+            },
+            {
+              "id": "off_grid_port_state",
+              "type": "dropdown",
+              "label": {
+                "en": "Off-grid port",
+                "nl": "Off-grid poort",
+                "de": "Off-Grid-Anschluss",
+                "fr": "Port off-grid"
+              },
+              "hint": {
+                "en": "Eco: switches off automatically after 2 hours without load.",
+                "nl": "Eco: schakelt na 2 uur zonder belasting automatisch uit.",
+                "de": "Eco: schaltet nach 2 Stunden ohne Last automatisch aus.",
+                "fr": "Eco: se désactive automatiquement après 2 heures sans charge."
+              },
+              "value": "0",
+              "values": [
+                {
+                  "id": "0",
+                  "label": {
+                    "en": "On",
+                    "nl": "Aan",
+                    "de": "Ein",
+                    "fr": "On"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Eco",
+                    "nl": "Eco",
+                    "de": "Eco",
+                    "fr": "Eco"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Off",
+                    "nl": "Uit",
+                    "de": "Aus",
+                    "fr": "Off"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "output_correction",
+              "type": "number",
+              "label": {
+                "en": "Output power correction",
+                "nl": "Correctie uitgangsvermogen",
+                "de": "Korrektur der Ausgangsleistung",
+                "fr": "Correction de la puissance de sortie"
+              },
+              "hint": {
+                "en": "Correction for output power. When enabled, the device will adjust output power with this number of watts. Helps with efficiency calculations.",
+                "nl": "Correctie voor uitgangsvermogen. Wanneer ingeschakeld, past het apparaat het uitgangsvermogen aan met dit aantal watt. Helpt bij efficiëntieberekeningen.",
+                "de": "Korrektur für die Ausgangsleistung. Wenn aktiviert, passt das Gerät die Ausgangsleistung mit dieser Anzahl an Watt an. Hilft bei Effizienzberechnungen.",
+                "fr": "Correction de la puissance de sortie. Lorsqu'activé, l'appareil ajustera la puissance de sortie avec ce nombre de watts. Aide aux calculs d'efficacité."
+              },
+              "value": 0
             },
             {
               "id": "zendure_polling_interval_seconds",
@@ -395,41 +458,18 @@
                 "de": "Sekunden",
                 "fr": "secondes"
               }
-            },
-            {
-              "id": "minsoc_correction",
-              "type": "checkbox",
-              "label": {
-                "en": "Minimum SoC Correction",
-                "nl": "Minimum SoC-correctie",
-                "de": "Minimum SoC-Korrektur",
-                "fr": "Correction du SoC minimum"
-              },
-              "hint": {
-                "en": "Enable correction for minimum state of charge (SoC). When enabled, the device will adjust battery percentage to exclude the minimum state of charge. Helps with efficiency calculations.",
-                "nl": "Schakel correctie voor minimale staat van lading (SoC) in. Wanneer ingeschakeld, past het apparaat het batterijpercentage aan om de minimale staat van lading uit te sluiten. Helpt bij efficiëntieberekeningen.",
-                "de": "Aktivieren Sie die Korrektur für den minimalen Ladezustand (SoC). Wenn aktiviert, passt das Gerät den Batterieprozentsatz an, um den minimalen Ladezustand auszuschließen. Hilft bei Effizienzberechnungen.",
-                "fr": "Activez la correction pour l'état de charge minimum (SoC). Lorsqu'activé, l'appareil ajustera le pourcentage de batterie pour exclure l'état de charge minimum. Aide aux calculs d'efficacité."
-              },
-              "value": false
-            },
-            {
-              "id": "output_correction",
-              "type": "number",
-              "label": {
-                "en": "Output power correction",
-                "nl": "Correctie uitgangsvermogen",
-                "de": "Korrektur der Ausgangsleistung",
-                "fr": "Correction de la puissance de sortie"
-              },
-              "hint": {
-                "en": "Correction for output power. When enabled, the device will adjust output power with this number of watts. Helps with efficiency calculations.",
-                "nl": "Correctie voor uitgangsvermogen. Wanneer ingeschakeld, past het apparaat het uitgangsvermogen aan met dit aantal watt. Helpt bij efficiëntieberekeningen.",
-                "de": "Korrektur für die Ausgangsleistung. Wenn aktiviert, passt das Gerät die Ausgangsleistung mit dieser Anzahl an Watt an. Hilft bei Effizienzberechnungen.",
-                "fr": "Correction de la puissance de sortie. Lorsqu'activé, l'appareil ajustera la puissance de sortie avec ce nombre de watts. Aide aux calculs d'efficacité."
-              },
-              "value": 0
-            },
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Battery",
+            "nl": "Batterij",
+            "de": "Batterie",
+            "fr": "Batterie"
+          },
+          "children": [
             {
               "id": "battery_capacity_kwh",
               "type": "number",
@@ -449,6 +489,75 @@
               "min": 0,
               "max": 100,
               "step": 0.01
+            },
+            {
+              "id": "minimum_soc_percentage",
+              "type": "number",
+              "label": {
+                "en": "Minimum SoC",
+                "nl": "Minimale SoC",
+                "de": "Minimaler SoC",
+                "fr": "SoC minimum"
+              },
+              "hint": {
+                "en": "Minimum battery state of charge.",
+                "nl": "Minimaal laadniveau van de accu.",
+                "de": "Minimaler Ladezustand der Batterie.",
+                "fr": "État de charge minimum de la batterie."
+              },
+              "value": 20,
+              "min": 5,
+              "max": 50,
+              "step": 1,
+              "units": {
+                "en": "%",
+                "nl": "%",
+                "de": "%",
+                "fr": "%"
+              }
+            },
+            {
+              "id": "maximum_soc_percentage",
+              "type": "number",
+              "label": {
+                "en": "Maximum SoC",
+                "nl": "Maximale SoC",
+                "de": "Maximaler SoC",
+                "fr": "SoC maximum"
+              },
+              "hint": {
+                "en": "Maximum battery state of charge.",
+                "nl": "Maximaal laadniveau van de accu.",
+                "de": "Maximaler Ladezustand der Batterie.",
+                "fr": "État de charge maximum de la batterie."
+              },
+              "value": 100,
+              "min": 70,
+              "max": 100,
+              "step": 1,
+              "units": {
+                "en": "%",
+                "nl": "%",
+                "de": "%",
+                "fr": "%"
+              }
+            },
+            {
+              "id": "minsoc_correction",
+              "type": "checkbox",
+              "label": {
+                "en": "Minimum SoC Correction",
+                "nl": "Minimum SoC-correctie",
+                "de": "Minimum SoC-Korrektur",
+                "fr": "Correction du SoC minimum"
+              },
+              "hint": {
+                "en": "Enable correction for minimum state of charge (SoC). When enabled, the device will adjust battery percentage to exclude the minimum state of charge. Helps with efficiency calculations.",
+                "nl": "Schakel correctie voor minimale staat van lading (SoC) in. Wanneer ingeschakeld, past het apparaat het batterijpercentage aan om de minimale staat van lading uit te sluiten. Helpt bij efficiëntieberekeningen.",
+                "de": "Aktivieren Sie die Korrektur für den minimalen Ladezustand (SoC). Wenn aktiviert, passt das Gerät den Batterieprozentsatz an, um den minimalen Ladezustand auszuschließen. Hilft bei Effizienzberechnungen.",
+                "fr": "Activez la correction pour l'état de charge minimum (SoC). Lorsqu'activé, l'appareil ajustera le pourcentage de batterie pour exclure l'état de charge minimum. Aide aux calculs d'efficacité."
+              },
+              "value": false
             }
           ]
         }
@@ -605,22 +714,22 @@
       {
         "id": "set-power",
         "title": {
-          "en": "Set AC power",
-          "nl": "Stel AC-Vermogen in",
-          "de": "AC-Leistung einstellen",
-          "fr": "Régler la puissance AC"
+          "en": "Set power",
+          "nl": "Stel vermogen in",
+          "de": "Leistung einstellen",
+          "fr": "Régler la puissance"
         },
         "titleFormatted": {
-          "en": "Set AC power to [[power]] watts",
-          "nl": "Stel AC-vermogen in op [[power]] watt",
-          "de": "AC-Leistung auf [[power]] Watt einstellen",
-          "fr": "Régler la puissance AC à [[power]] watts"
+          "en": "Set power to [[power]] watts",
+          "nl": "Stel vermogen in op [[power]] watt",
+          "de": "Leistung auf [[power]] Watt einstellen",
+          "fr": "Régler la puissance à [[power]] watts"
         },
         "hint": {
-          "en": "Set the AC power of the battery. Positive values discharge the battery, negative values charge the battery.",
-          "nl": "Stel het AC-vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
-          "de": "Stellen Sie die AC-Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
-          "fr": "Régler la puissance AC de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
+          "en": "Set the power of the battery. Positive values discharge the battery, negative values charge the battery.",
+          "nl": "Stel het vermogen van de batterij in. Positieve waarden ontladen de batterij, negatieve waarden laden de batterij op.",
+          "de": "Stellen Sie die Leistung der Batterie ein. Positive Werte entladen die Batterie, negative Werte laden die Batterie auf.",
+          "fr": "Régler la puissance de la batterie. Les valeurs positives déchargent la batterie, les valeurs négatives la chargent."
         },
         "args": [
           {
@@ -662,6 +771,100 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=zendure"
+          }
+        ]
+      },
+      {
+        "id": "set-charge-power",
+        "title": {
+          "en": "Set charging power",
+          "nl": "Stel laadvermogen in",
+          "de": "Ladeleistung einstellen",
+          "fr": "Régler la puissance de charge"
+        },
+        "titleFormatted": {
+          "en": "Set charging power to [[power]] W",
+          "nl": "Stel laadvermogen in op [[power]] W",
+          "de": "Ladeleistung auf [[power]] W einstellen",
+          "fr": "Régler la puissance de charge à [[power]] W"
+        },
+        "hint": {
+          "en": "Set the battery charging power. The value must be 0 or higher.",
+          "nl": "Stel het laadvermogen van de batterij in. De waarde moet 0 of hoger zijn.",
+          "de": "Stellen Sie die Ladeleistung der Batterie ein. Der Wert muss 0 oder höher sein.",
+          "fr": "Réglez la puissance de charge de la batterie. La valeur doit être supérieure ou égale à 0."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zendure"
+          },
+          {
+            "type": "number",
+            "name": "power",
+            "title": {
+              "en": "Charging power (W)",
+              "nl": "Laadvermogen (W)",
+              "de": "Ladeleistung (W)",
+              "fr": "Puissance de charge (W)"
+            },
+            "placeholder": {
+              "en": "800",
+              "nl": "800",
+              "de": "800",
+              "fr": "800"
+            },
+            "min": 0,
+            "max": 4000,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set-discharge-power",
+        "title": {
+          "en": "Set discharge power",
+          "nl": "Stel ontlaadvermogen in",
+          "de": "Entladeleistung einstellen",
+          "fr": "Régler la puissance de décharge"
+        },
+        "titleFormatted": {
+          "en": "Set discharge power to [[power]] W",
+          "nl": "Stel ontlaadvermogen in op [[power]] W",
+          "de": "Entladeleistung auf [[power]] W einstellen",
+          "fr": "Régler la puissance de décharge à [[power]] W"
+        },
+        "hint": {
+          "en": "Set the battery discharge power. The value must be 0 or higher.",
+          "nl": "Stel het ontlaadvermogen van de batterij in. De waarde moet 0 of hoger zijn.",
+          "de": "Stellen Sie die Entladeleistung der Batterie ein. Der Wert muss 0 oder höher sein.",
+          "fr": "Réglez la puissance de décharge de la batterie. La valeur doit être supérieure ou égale à 0."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zendure"
+          },
+          {
+            "type": "number",
+            "name": "power",
+            "title": {
+              "en": "Discharge power (W)",
+              "nl": "Ontlaadvermogen (W)",
+              "de": "Entladeleistung (W)",
+              "fr": "Puissance de décharge (W)"
+            },
+            "placeholder": {
+              "en": "800",
+              "nl": "800",
+              "de": "800",
+              "fr": "800"
+            },
+            "min": 0,
+            "max": 4000,
+            "step": 1
           }
         ]
       },
@@ -867,6 +1070,73 @@
                   "nl": "Aan",
                   "de": "Ein",
                   "fr": "On"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set-off-grid-port",
+        "title": {
+          "en": "Set off-grid port",
+          "nl": "Stel off-grid poort in",
+          "de": "Off-Grid-Anschluss einstellen",
+          "fr": "Définir le port off-grid"
+        },
+        "titleFormatted": {
+          "en": "Set off-grid port to [[state]]",
+          "nl": "Stel off-grid poort in op [[state]]",
+          "de": "Off-Grid-Anschluss auf [[state]] setzen",
+          "fr": "Définir le port off-grid sur [[state]]"
+        },
+        "hint": {
+          "en": "Set the state of the off-grid port. Eco: Auto off after 2 hours without load. On: Always on. Off: Always off.",
+          "nl": "Stel de status van de off-grid poort in. Eco: Automatisch uit na 2 uur zonder belasting. Aan: Altijd aan. Uit: Altijd uit.",
+          "de": "Stellen Sie den Status des Off-Grid-Anschlusses ein. Eco: Automatisch aus nach 2 Stunden ohne Last. On: Immer an. Off: Immer aus.",
+          "fr": "Définir l'état du port off-grid. Eco: Désactivé automatiquement après 2 heures sans charge. On: Toujours activé. Off: Toujours désactivé."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=zendure"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "nl": "Status",
+              "de": "Status",
+              "fr": "État"
+            },
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan",
+                  "de": "Ein",
+                  "fr": "On"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Eco",
+                  "nl": "Eco",
+                  "de": "Eco",
+                  "fr": "Eco"
+                }
+              },
+              {
+                "id": "2",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit",
+                  "de": "Aus",
+                  "fr": "Off"
                 }
               }
             ]
