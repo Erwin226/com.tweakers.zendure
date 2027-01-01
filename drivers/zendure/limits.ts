@@ -75,7 +75,8 @@ export const MODEL_LIMITS: ModelEntry[] = [
 
   {
     name: 'SolarFlow 2400 AC+',
-    products: ['solarFlow2400ACPlus'],
+    // 'solarFlow2400AC+' verified against http://<ip>/properties/report
+    products: ['solarFlow2400AC+', 'solarFlow2400ACPlus'],
     limits: { ChargePower: 2400, DischargePower: 2400, chargeMaxLimit: 2400, inverseMaxPower: 2400 },
   },
 
