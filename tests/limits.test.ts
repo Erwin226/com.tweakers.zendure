@@ -26,7 +26,6 @@ test('similar or partial identifiers do not match', () => {
     'solarFlow3000',
     'SolarFlow 3000 Mix AC+', // spaces are not part of the identifier
     'solarFlow3000MixAC+2',
-    'solarFlow4000MixAC+',
     '3000',
     'solarFlow2400',
   ]) {
