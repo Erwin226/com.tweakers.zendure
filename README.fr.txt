@@ -8,10 +8,10 @@ Fonctionnalités principales :
 - Comptabiliser l’énergie totale chargée et déchargée (pour calculer le rendement aller-retour)
 - État de la batterie (veille, charge, décharge), température de la batterie et cycles du jour
 - Cartes Flow ZENKI pour la puissance maximale de charge et de décharge avec limite demandée et réelle, plus une surveillance optionnelle
-- Expose les données d'énergie importée et exportée du Zendure P1 à Homey Energy, calculées à partir de relevés de puissance signés
+- Expose les données d'énergie importée et exportée du Zendure Smart Meter à Homey Energy, calculées à partir de relevés de puissance signés
 
 L’application prend en charge les modèles suivants :
-- P1 Meter
+- Smart Meter
 - 3CT-S Meter
 - SolarFlow 800
 - SolarFlow 800 Pro

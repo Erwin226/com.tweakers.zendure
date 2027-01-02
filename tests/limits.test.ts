@@ -1,4 +1,6 @@
+// @ts-ignore Node built-in typings may not be included by this project's TypeScript config.
 import assert from 'node:assert/strict';
+// @ts-ignore Node built-in typings may not be included by this project's TypeScript config.
 import { test } from 'node:test';
 import { DEFAULT_LIMITS, MODEL_LIMITS, resolveLimits } from '../drivers/zendure/limits';
 
@@ -12,6 +14,12 @@ test('matching ignores case and surrounding whitespace only', () => {
   assert.equal(resolveLimits('  SOLARFLOW3000MIXAC+ ').model, 'SolarFlow 3000 Mix AC+');
 });
 
+test('SolarFlow 2400 AC+ is matched by the identifier the device reports', () => {
+  const { model, limits } = resolveLimits('solarFlow2400AC+');
+  assert.equal(model, 'SolarFlow 2400 AC+');
+  assert.deepEqual(limits, { ChargePower: 2400, DischargePower: 2400, chargeMaxLimit: 2400, inverseMaxPower: 2400 });
+});
+
 test('similar or partial identifiers do not match', () => {
   for (const product of [
     'solarFlow3000MixAC', // missing "+"
@@ -20,14 +28,14 @@ test('similar or partial identifiers do not match', () => {
     'solarFlow3000MixAC+2',
     'solarFlow4000MixAC+',
     '3000',
-    'solarFlow2400AC+',
+    'solarFlow2400',
   ]) {
     assert.equal(resolveLimits(product).model, undefined, product);
   }
 });
 
 test('unknown, missing and invalid products keep the community behaviour', () => {
-  for (const product of ['solarFlow2400AC+', 'solarFlow800', '', undefined, null, 3000]) {
+  for (const product of ['unknownModel', '', undefined, null, 3000]) {
     const { model, limits } = resolveLimits(product);
     assert.equal(model, undefined);
     assert.equal(limits, DEFAULT_LIMITS);

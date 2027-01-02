@@ -1,6 +1,6 @@
 Control your Zendure batteries directly via the home network, without the need for an internet connection or Zendure's cloud services.
 
-This app supports the Zendure Solarflow Batteries and the Zendure energy meter.
+This app supports the Zendure SolarFlow batteries and the Zendure energy meter.
 
 Key features:
 - Set input and output power
@@ -8,10 +8,10 @@ Key features:
 - Counts total charged and discharged energy (for calculating round trip efficiency)
 - Battery status (standby, charging, discharging), battery temperature and cycles of today
 - ZENKI maximum charge and discharge power Flow cards with requested and actual limits, plus an optional watchdog
-- Exposes Zendure P1 imported and exported energy to Homey Energy, calculated from signed power readings
+- Exposes Zendure Smart Meter imported and exported energy to Homey Energy, calculated from signed power readings
 
 The app supports the following models:
-- P1 Meter
+- Smart Meter
 - 3CT-S Meter
 - SolarFlow 800
 - SolarFlow 800 Pro

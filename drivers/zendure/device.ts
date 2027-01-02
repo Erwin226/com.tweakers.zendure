@@ -161,6 +161,10 @@ class ZendureDevice extends Homey.Device {
       await this.addCapability('grid_reverse');
     }
 
+    if (!this.hasCapability('target_power')) {
+      await this.addCapability('target_power');
+    }
+
     // Load persistent meter values from storage
     this.dailyCycles = this.getStoreValue('dailyCycles') || { day: '', kWh: 0 };
     const configuredIp = this.getSetting('ip_address');
@@ -200,6 +204,26 @@ class ZendureDevice extends Homey.Device {
     if (this.ip) {
       this.startPolling();
     }
+
+    this.registerCapabilityListener("target_power", async (value) => {
+//      const mode = this.getCapabilityValue("target_power_mode");
+//      if (mode !== "homey") return;
+      await this.applyTargetPower(value);
+    });
+
+  }
+
+  async applyTargetPower(value: number) {
+   if (value > 0) {
+     await this.setPower(-value);
+     this.log(`Charging at ${-value}W`);
+   } else if (value < 0) {
+     await this.setPower(Math.abs(value));
+     this.log(`Discharging at ${Math.abs(value)}W`);
+   } else {
+     await this.setPower(value);
+     this.log("Battery idle");
+   }
   }
 
   /**

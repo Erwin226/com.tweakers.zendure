@@ -1,9 +1,9 @@
 {
   "name": {
-    "en": "Solarflow Battery",
-    "nl": "Solarflow Batterij",
-    "de": "Solarflow Batterie",
-    "fr": "Batterie Solarflow"
+    "en": "SolarFlow Battery",
+    "nl": "SolarFlow Batterij",
+    "de": "SolarFlow Batterie",
+    "fr": "Batterie SolarFlow"
   },
   "class": "battery",
   "capabilities": [
@@ -21,7 +21,8 @@
     "daily_cycles",
     "measure_temperature.battery",
     "pass_mode",
-    "grid_reverse"
+    "grid_reverse",
+    "target_power"
   ],
   "capabilitiesOptions": {
     "measure_temperature.battery": {
@@ -84,6 +85,16 @@
         "de": "Gesamt entladen",
         "fr": "Total déchargé"
       }
+    },
+    "target_power": {
+      "title": {
+        "en": "Target power",
+        "nl": "Doelvermogen",
+        "de": "Zielleistung",
+        "fr": "Puissance cible"
+      },
+      "min": -4000,
+      "max": 4000
     }
   },
   "platforms": [
@@ -230,7 +241,7 @@
           "id": "zendure_polling_interval_seconds",
           "type": "number",
           "label": {
-            "en": "Batterij polling interval",
+            "en": "Battery polling interval",
             "nl": "Batterij polling interval",
             "de": "Batterie-Abfrageintervall",
             "fr": "Intervalle de sondage de la batterie"
@@ -256,7 +267,7 @@
           "id": "zenki_min_correction_interval_seconds",
           "type": "number",
           "label": {
-            "en": "Tijd between ZENKI corrections",
+            "en": "Time between ZENKI corrections",
             "nl": "Tijd tussen ZENKI-correcties",
             "de": "Zeit zwischen ZENKI-Korrekturen",
             "fr": "Temps entre les corrections ZENKI"

@@ -30,13 +30,13 @@
     "fr": "Nouvelle icône"
   },
   "1.0.5": {
-    "en": "Guestimate used energy for the Homey energy page.",
+    "en": "Estimated used energy for the Homey energy page.",
     "nl": "Geschat verbruik voor de Homey energiepagina.",
     "de": "Geschätzter Energieverbrauch für die Homey Energie-Seite.",
     "fr": "Estimation de l'énergie utilisée pour la page d'énergie de Homey."
   },
   "1.0.6": {
-    "en": "Added functionalities for Round Trip Efficiency",
+    "en": "Added functionality for round-trip efficiency",
     "nl": "Functionaliteiten toegevoegd voor Round Trip Efficiëntie (RTT)",
     "de": "Funktionen für Rundreise-Effizienz hinzugefügt",
     "fr": "Fonctionnalités ajoutées pour l'efficacité du voyage aller-retour"
@@ -48,7 +48,7 @@
     "fr": "Suppression du paramètre smartMode pour le moment, provoque certains problèmes"
   },
   "1.0.8": {
-    "en": "Improve compatibility with older Homeys, output adjustment setting (to align output with your smart meter)",
+    "en": "Improve compatibility with older Homey devices, output adjustment setting (to align output with your smart meter)",
     "nl": "Compatibiliteit verbeterd met oudere Homeys, instelling voor outputaanpassing (om output af te stemmen met slimme meter)",
     "de": "Kompatibilität mit älteren Homeys verbessert, Einstellung für Ausgabeanpassung (um Ausgabe mit deinem Smart Meter abzustimmen)",
     "fr": "Amélioration de la compatibilité avec les anciens Homeys, réglage de l'ajustement de la sortie (pour aligner la sortie avec ton compteur intelligent)"
@@ -60,7 +60,7 @@
     "fr": "Ajout d'une journalisation supplémentaire pour le débogage"
   },
   "1.0.10": {
-    "en": "Store ip for increased reliability",
+    "en": "Store IP address for increased reliability",
     "nl": "IP-adres opslaan voor verhoogde betrouwbaarheid",
     "de": "IP-Adresse speichern für erhöhte Zuverlässigkeit",
     "fr": "Stockage de l'IP pour une fiabilité accrue"
@@ -84,7 +84,7 @@
     "fr": "Ajout de la prise en charge des appareils de comptage intelligent"
   },
   "1.0.14": {
-    "en": "Add option to manually add batteries by ip when not found in network",
+    "en": "Add option to manually add batteries by IP when not found on the network",
     "nl": "Optie toegevoegd om batterijen handmatig toe te voegen via IP als ze niet gevonden worden in het netwerk",
     "de": "Option hinzugefügt, um Batterien manuell per IP hinzuzufügen, wenn sie nicht im Netzwerk gefunden werden",
     "fr": "Ajout d'une option pour ajouter manuellement des batteries par IP lorsque celles-ci ne sont pas trouvées dans le réseau"
@@ -96,7 +96,7 @@
     "fr": "Ajout de la logique smartMode pour réduire la charge du disque"
   },
   "1.0.16": {
-    "en": "Fix multi device flow support & improve stability",
+    "en": "Fix multi-device flow support and improve stability",
     "nl": "Problemen opgelost met ondersteuning voor multi-apparaat flows & stabiliteit verbeterd",
     "de": "Fehler in der Unterstützung für Multi-Device-Flows behoben & Stabilität verbessert",
     "fr": "Correction de la prise en charge des flux multi-appareils & amélioration de la stabilité"
@@ -138,7 +138,7 @@
     "fr": "Paramètres supplémentaires de l'appareil ajoutés. Nouvelle icône de batterie. Communication avec la batterie améliorée (toujours 2 tentatives et les tentatives échouées provoquent une erreur)."
   },
   "1.1.3": {
-    "en": "Code optimization and textual improvements. Added flow card to set maximum Soc.",  
+    "en": "Code optimization and text improvements. Added a flow card to set the maximum SoC.",
     "nl": "Code optimalisatie en tekstuele verbeteringen. Flowkaart toegevoegd om maximale SoC in te stellen.",
     "de": "Code-Optimierung und textuelle Verbesserungen. Hinzufügen einer Flow-Karte zum Einstellen des maximalen SoC.",
     "fr": "Optimisation du code et améliorations textuelles. Ajout d'une carte de flux pour définir le SoC maximum."
@@ -154,5 +154,11 @@
     "nl": "Nieuwe flowkaarten toegevoegd. Instellingen toegevoegd om SoC-grenzen in te stellen en om de Off-grid poort te schakelen.",
     "de": "Neue Flow-Karten hinzugefügt. Einstellungen hinzugefügt, um SoC-Schwellwerte festzulegen und den Off-Grid-Anschluss zu schalten.",
     "fr": "Ajout de nouvelles cartes de flux. Paramètres ajoutés pour définir les seuils SoC et pour basculer le port Off-grid."
+  },
+  "1.2.1": {
+    "en": "Bugfix to be able to enable setting ZENKI-limit for SolarFlow 2400AC+. Added capabilities to allow Homey to control the power of the battery to enable energy management.",
+    "nl": "Bugfix om instellen van ZENKI-limit voor SolarFlow 2400AC+ mogelijk te maken. Capabilities toegevoegd om Homey in staat te stellen het vermogen van de batterij te beheren voor energiemanagement.",
+    "de": "Bugfix, um das Einstellen des ZENKI-Limits für SolarFlow 2400AC+ zu ermöglichen. Funktionen hinzugefügt, um Homey zu erlauben, die Leistung der Batterie zu steuern und Energieverwaltung zu ermöglichen.",
+    "fr": "Correction de bug pour permettre l'activation du réglage de la limite ZENKI pour SolarFlow 2400AC+. Ajout de fonctionnalités pour permettre à Homey de contrôler la puissance de la batterie afin d'activer la gestion énergétique."
   }
 }

@@ -1,8 +1,8 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tweakers.zendure",
-  "version": "1.2.0",
-  "compatibility": ">=12.4.0",
+  "version": "1.2.1",
+  "compatibility": ">=12.13.0",
   "platforms": [
     "local"
   ],
@@ -15,7 +15,7 @@
     "fr": "Zendure Local"
   },
   "description": {
-    "en": "Your battery, your rules | 100% Locally and open source",
+    "en": "Your battery, your rules | 100% local and open source",
     "nl": "Jouw batterij, jouw regels | 100% Lokaal en open source",
     "de": "Ihre Batterie, Ihre Regeln | 100% Lokal und Open Source",
     "fr": "Votre batterie, vos règles | 100% Local et open source"
@@ -77,6 +77,9 @@
     "url": "https://community.homey.app/t/app-pro-zendure-local-100-local-control-for-zendure-solarflow/163978"
   },
   "homeyCommunityTopicId": 163978,
+  "contributors": {
+    "developers": []
+  },
   "drivers": [
     {
       "name": {
@@ -181,10 +184,10 @@
     },
     {
       "name": {
-        "en": "Solarflow Battery",
-        "nl": "Solarflow Batterij",
-        "de": "Solarflow Batterie",
-        "fr": "Batterie Solarflow"
+        "en": "SolarFlow Battery",
+        "nl": "SolarFlow Batterij",
+        "de": "SolarFlow Batterie",
+        "fr": "Batterie SolarFlow"
       },
       "class": "battery",
       "capabilities": [
@@ -202,7 +205,8 @@
         "daily_cycles",
         "measure_temperature.battery",
         "pass_mode",
-        "grid_reverse"
+        "grid_reverse",
+        "target_power"
       ],
       "capabilitiesOptions": {
         "measure_temperature.battery": {
@@ -265,6 +269,16 @@
             "de": "Gesamt entladen",
             "fr": "Total déchargé"
           }
+        },
+        "target_power": {
+          "title": {
+            "en": "Target power",
+            "nl": "Doelvermogen",
+            "de": "Zielleistung",
+            "fr": "Puissance cible"
+          },
+          "min": -4000,
+          "max": 4000
         }
       },
       "platforms": [
@@ -411,7 +425,7 @@
               "id": "zendure_polling_interval_seconds",
               "type": "number",
               "label": {
-                "en": "Batterij polling interval",
+                "en": "Battery polling interval",
                 "nl": "Batterij polling interval",
                 "de": "Batterie-Abfrageintervall",
                 "fr": "Intervalle de sondage de la batterie"
@@ -437,7 +451,7 @@
               "id": "zenki_min_correction_interval_seconds",
               "type": "number",
               "label": {
-                "en": "Tijd between ZENKI corrections",
+                "en": "Time between ZENKI corrections",
                 "nl": "Tijd tussen ZENKI-correcties",
                 "de": "Zeit zwischen ZENKI-Korrekturen",
                 "fr": "Temps entre les corrections ZENKI"
@@ -930,7 +944,7 @@
           "fr": "Définir le SoC minimum à [[percent]]%"
         },
         "hint": {
-          "en": "Use as alternative discharge-blocker: set min-SOC to current SOC and Zenki refuses to discharge further. Reverts in HA take 'few minutes'. Range clamped to 5-50% for battery health.",
+          "en": "Use as an alternative discharge blocker: set min-SOC to the current SOC and ZENKI refuses to discharge further. Reverting in Home Assistant takes a few minutes. Range is limited to 5-50% for battery health.",
           "nl": "Alternatief voor ontlaadblokkade: zet min-SOC op huidige SOC en Zenki ontlaadt niet verder. Revert in HA duurt 'enkele minuten'. Range geklemd op 5-50% voor batterijgezondheid.",
           "de": "Als alternatives Entladeblocker verwenden: Setzen Sie min-SOC auf aktuellen SOC und Zenki verweigert weitere Entladung. Zurücksetzen in HA dauert 'einige Minuten'. Bereich auf 5-50% begrenzt für Batteriegesundheit.",
           "fr": "À utiliser comme bloqueur de décharge alternatif : définissez min-SOC sur le SOC actuel et Zenki refuse de décharger davantage. Les retours en arrière dans HA prennent 'quelques minutes'. Plage limitée à 5-50% pour la santé de la batterie."
@@ -977,7 +991,7 @@
           "fr": "Définir le SoC maximum à [[percent]]%"
         },
         "hint": {
-          "en": "Use as alternative charge-blocker: set max-SOC to current SOC and Zenki refuses to charge further. Reverts in HA take 'few minutes'. Range clamped to 70-100% for battery health.",
+          "en": "Use as an alternative charge blocker: set max-SOC to the current SOC and ZENKI refuses to charge further. Reverting in Home Assistant takes a few minutes. Range is limited to 70-100% for battery health.",
           "nl": "Alternatief voor oplaadblokkade: zet max-SOC op huidige SOC en Zenki laadt niet verder. Revert in HA duurt 'enkele minuten'. Range geklemd op 70-100% voor batterijgezondheid.",
           "de": "Als alternatives Ladeblocker verwenden: Setzen Sie max-SOC auf aktuellen SOC und Zenki verweigert weitere Ladung. Zurücksetzen in HA dauert 'einige Minuten'. Bereich auf 70-100% begrenzt für Batteriegesundheit.",
           "fr": "À utiliser comme bloqueur de charge alternatif : définissez max-SOC sur le SOC actuel et Zenki refuse de charger davantage. Les retours en arrière dans HA prennent 'quelques minutes'. Plage limitée à 70-100% pour la santé de la batterie."

@@ -8,10 +8,10 @@ Belangrijkste functies:
 - Telt de totale geladen en ontladen energie (voor het berekenen van het rendement op ronde-reisbasis)
 - Batterijstatus (standby, laden, ontladen), batterijtemperatuur en cycli van vandaag
 - ZENKI Flow-kaarten voor maximaal laad- en ontlaadvermogen met gevraagde en actuele limiet, plus een optionele bewaking
-- Stelt de door de Zendure P1 geïmporteerde en geëxporteerde energie beschikbaar aan Homey Energy, berekend op basis van ondertekende vermogensmetingen
+- Stelt de door de Zendure Smart Meter geïmporteerde en geëxporteerde energie beschikbaar aan Homey Energy, berekend op basis van ondertekende vermogensmetingen
 
 De app ondersteunt de volgende modellen:
-- P1 Meter
+- Smart Meter
 - 3CT-S Meter
 - SolarFlow 800
 - SolarFlow 800 Pro

@@ -1,7 +1,7 @@
 {
   "id": "com.tweakers.zendure",
-  "version": "1.2.0",
-  "compatibility": ">=12.4.0",
+  "version": "1.2.1",
+  "compatibility": ">=12.13.0",
   "platforms": [
     "local"
   ],
@@ -14,15 +14,48 @@
     "fr": "Zendure Local"
   },
   "description": {
-    "en": "Your battery, your rules | 100% Locally and open source",
+    "en": "Your battery, your rules | 100% local and open source",
     "nl": "Jouw batterij, jouw regels | 100% Lokaal en open source",
     "de": "Ihre Batterie, Ihre Regeln | 100% Lokal und Open Source",
     "fr": "Votre batterie, vos règles | 100% Local et open source"
   },
-  "tags": { "en": ["battery", "energy", "power", "charger", "zenki", "solarflow", "Zendure"],
-    "nl": ["batterij", "energie", "stroom", "lader", "zenki", "solarflow", "Zendure"],
-    "de": ["Batterie", "Energie", "Strom", "Ladegerät", "zenki", "solarflow", "Zendure"],
-    "fr": ["batterie", "énergie", "puissance", "chargeur", "zenki", "solarflow", "Zendure"]
+  "tags": {
+    "en": [
+      "battery",
+      "energy",
+      "power",
+      "charger",
+      "zenki",
+      "solarflow",
+      "Zendure"
+    ],
+    "nl": [
+      "batterij",
+      "energie",
+      "stroom",
+      "lader",
+      "zenki",
+      "solarflow",
+      "Zendure"
+    ],
+    "de": [
+      "Batterie",
+      "Energie",
+      "Strom",
+      "Ladegerät",
+      "zenki",
+      "solarflow",
+      "Zendure"
+    ],
+    "fr": [
+      "batterie",
+      "énergie",
+      "puissance",
+      "chargeur",
+      "zenki",
+      "solarflow",
+      "Zendure"
+    ]
   },
   "category": [
     "energy"
@@ -41,6 +74,9 @@
   "homepage": "https://community.homey.app/t/app-pro-zendure-local-100-local-control-for-zendure-solarflow/163978",
   "bugs": {
     "url": "https://community.homey.app/t/app-pro-zendure-local-100-local-control-for-zendure-solarflow/163978"
-    },
-  "homeyCommunityTopicId": 163978
+  },
+  "homeyCommunityTopicId": 163978,
+  "contributors": {
+    "developers": []
+  }
 }
