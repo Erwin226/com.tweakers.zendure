@@ -160,8 +160,7 @@
       ],
       "images": {
         "small": "/drivers/meter/assets/images/small.png",
-        "large": "/drivers/meter/assets/images/large.png",
-        "xlarge": "/drivers/meter/assets/images/xlarge.png"
+        "large": "/drivers/meter/assets/images/large.png"
       },
       "discovery": "meter",
       "pair": [
