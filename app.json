@@ -277,6 +277,7 @@
             "de": "Zielleistung",
             "fr": "Puissance cible"
           },
+          "uiComponent": null,
           "min": -4000,
           "max": 4000
         }
